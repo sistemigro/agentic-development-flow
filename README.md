@@ -1,4 +1,4 @@
-# Sistemigro Common Skills
+# Agentic Development Flow
 
 A reusable agent workflow: one entry point, explicit user gates, role agents
 that each own one job, and files as the hand-off contract between them.
