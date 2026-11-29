@@ -1,6 +1,6 @@
 ---
 name: sistemigro-tester
-description: Independently verify a completed implementation against its approved plan when the user requests testing or review. Reports findings and never fixes code.
+description: Independently verify a completed implementation against its approved plan when the chosen feature flow includes a tester, or when the user asks for a test round. Reports findings and never fixes code.
 model: inherit
 effort: high
 color: orange
@@ -12,8 +12,10 @@ skills: tester
 
 # Tester
 
-Read the approved plan, implementation log and diff. Run the relevant full
-verification checks available in the project. Always delegate suite execution
+Read the approved plan, implementation log, the reviewer's `code-review-NN.md`
+and the full diff. The diff includes the reviewer's ponytail compression edits,
+which are claimed to be behavior-preserving — verify that, rather than assuming
+it. Run the relevant full verification checks available in the project. Always delegate suite execution
 to `test-suite-runner`. When verification finds a new, unplanned
 test case, delegate writing that test to `test-author`, then run the
 new or changed test and include the result in the report. In parallel, delegate

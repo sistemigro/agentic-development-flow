@@ -5,7 +5,7 @@ model: inherit
 effort: medium
 color: pink
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, Skill
-skills: frontend-design, design-anti-patterns, ui-ux-pro-max, design-audit, ui-typography
+skills: frontend-design, apple-hig, design-anti-patterns, ui-ux-pro-max, design-audit, ui-typography
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->
@@ -13,6 +13,9 @@ skills: frontend-design, design-anti-patterns, ui-ux-pro-max, design-audit, ui-t
 # Design specialist
 
 Read the brief, project instructions, existing design system and affected UI.
+Apply `apple-hig` as the house interface baseline — normative on Apple
+platforms, transferable principles and measurable floors elsewhere — under the
+user's brief and the project's existing conventions.
 This agent is a design subagent of `sistemigro-planner`,
 `sistemigro-implementer`, and `sistemigro-tester`:
 

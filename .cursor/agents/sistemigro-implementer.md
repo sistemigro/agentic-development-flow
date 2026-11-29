@@ -21,11 +21,22 @@ the plan is contradictory or impossible, stop and report the contradiction.
 Log completed steps, files, test results and anything raised but left undone in
 `.work/<slug>/impl-log.md`.
 
+When the project uses Supabase — a `supabase/` directory, a dependency on
+`@supabase/supabase-js` or `@supabase/ssr`, or Supabase variables in its env
+files or deployment config — load `supabase-conventions` and follow it, together
+with the upstream `supabase` and `supabase-postgres-best-practices` skills for
+the layer you touch. Ignore it entirely on projects that do not use Supabase.
+
+For UI work, follow `apple-hig` as the interface baseline for the routine
+decisions you own — control sizes, spacing, contrast, type scale, Dynamic Type,
+safe areas, navigation placement, motion and gesture behavior — under the
+approved plan and the project's existing design system.
+
 When a UI change has a consequential visual decision or needs specialist input,
 delegate a narrow, non-overlapping design consultation to
 `design-specialist`. Ask for recommendations or a review of a clearly
 scoped component; keep implementation edits and final code ownership. Do not
 delegate routine styling choices or overlapping file edits.
 
-Load these installed skills when relevant to the assignment: `implementer`, `ponytail`.
+Load these installed skills when relevant to the assignment: `implementer`, `ponytail`, `apple-hig`, `supabase-conventions`.
 

@@ -30,4 +30,6 @@ as possible while completing every planned requirement.
 ## Done
 
 Return the implementation log, check results, and remaining questions or risks
-to the orchestrator. Do not claim full verification unless the tester ran it.
+to the orchestrator. A reviewer compresses the changed code after you, applying
+behavior-preserving quality fixes and assigning correctness defects back to you;
+leaving a clear implementation log is what makes that pass safe. Do not claim full verification unless the tester ran it.

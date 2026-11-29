@@ -26,5 +26,11 @@ accesslint/claude-marketplace | Accessibility: scan, audit, inspect, diff and fi
 cloudflare/security-audit-skill | Security audit of code before client work goes live. | security, code-quality
 SNLabat/SEO-GEO-AEO-Skill | SEO, GEO and AEO audits of client sites: search rankings, schema markup, and visibility in AI answer engines. | marketing
 every-app/open-seo  keyword-research | Live keyword opportunities, localized Google SERPs, ranking positions and search-demand metrics through OpenSEO MCP. | marketing
-DietrichGebert/ponytail  ponytail | Use in the implementer for minimal, complete implementations that reuse existing code and preserve safety checks. | code-quality
+DietrichGebert/ponytail  ponytail | Used by the implementer for minimal, complete implementations, and by the reviewer for the compression pass that applies behavior-preserving quality fixes after implementation. | code-quality
 mattpocock/skills  grill-me  grilling | `grill-me` interviews the user and calls `grilling` for the shared interview method. | planning
+
+# --- backend platforms --------------------------------------------------------
+supabase/agent-skills  supabase  supabase-postgres-best-practices | Official, maintained Supabase skills: `supabase` for platform, client, auth, CLI, MCP and debugging behavior, and `supabase-postgres-best-practices` for the Postgres rule set (query performance, indexes, schema, locking, connections, RLS authoring). Our `supabase-conventions` skill sits on top with the house process and defers to these on their layers. | code-quality, security
+
+# --- response style -----------------------------------------------------------
+amanattar/caveman-claude-skill  caveman | Terse response style, the house default: same technical substance, ~75% fewer output tokens, with `lite`, `full` and `ultra` levels. The response-style rule installed in `CLAUDE.md` and `AGENTS.md` makes it the default and lists what stays in normal prose. | code-quality

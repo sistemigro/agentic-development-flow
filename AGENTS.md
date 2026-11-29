@@ -5,13 +5,20 @@ Use the installed Sistemigro agents proactively based on the user's request. The
 user does not need to name an agent or invoke a skill to activate this workflow.
 
 - For substantial, multi-step feature or product work, delegate coordination to
-  `sistemigro-feature`. It settles consequential decisions, gets approval on a
-  plan, delegates implementation, and verifies only when requested.
+  `sistemigro-feature`. The user's normal entry point is the `feature` skill
+  invoked as `/feature` with the requirements in the same message, but the
+  coordinator works the same way when routing sends work to it directly.
+- The coordinator's first step is to ask the user which flow to run:
+  `plan-implement-review` or `plan-implement-review-test`. It waits for that
+  answer before planning and never chooses for the user.
 - For a plan-only request, use `sistemigro-planner`. For implementation, use
   `sistemigro-implementer` once the user has approved the plan.
-- For a user-requested test or review round, use `sistemigro-tester`; use
-  `sistemigro-reviewer` when an independent code-quality review is requested or
-  warranted.
+- `sistemigro-reviewer` runs in both flows, after the implementer. It reviews,
+  then compresses the changed code with `ponytail`, applying behavior-preserving
+  quality fixes itself and routing correctness defects back to the implementer.
+  `sistemigro-tester` runs when the chosen flow is
+  `plan-implement-review-test`, or when the user asks for a test round later,
+  and always after the reviewer so it verifies the compressed state.
 - For focused security/privacy or marketing/search work, use
   `security-auditor` or `sistemigro-marketing-specialist`.
 - On design-heavy planning, the planner delegates design-system discovery to
@@ -24,7 +31,8 @@ user does not need to name an agent or invoke a skill to activate this workflow.
   the other auditors relevant to the changed scope.
 
 Do not delegate contained edits, simple questions, or routine work when an agent
-would add overhead. Respect the user's approvals and scope. If a host cannot
+would add overhead, and do not ask the flow question for work that small.
+Respect the user's approvals and scope. If a host cannot
 spawn a named profile, read its definition from the setup skill's `agents/`
 directory (commonly `.agents/skills/setup/agents/`, `.claude/skills/setup/agents/`,
 or `skills/setup/agents/` in this repository) and follow that role in the
@@ -32,7 +40,22 @@ current session or pass those instructions to an available general-purpose
 subagent. Continue without asking the user to invoke a skill or name the agent
 as a workaround.
 
-Keep the user's approvals in the main conversation. If the coordinator returns
-a plan as a subagent, show it to the user and wait for approval before asking
-the coordinator or implementer to continue.
+## Sistemigro response style
+
+Default to terse output in every reply, in the main session and in every agent:
+keep all technical substance, and drop articles, filler, pleasantries and
+hedging. Fragments are fine. Short synonyms over long ones. Code blocks, exact
+error text and identifiers stay verbatim. The installed `caveman` skill carries
+the full rules and the `/caveman lite|full|ultra` levels; apply this style even
+when that skill is not installed, and change level or stop when the user asks.
+
+Write normal prose for: anything the user's clients, customers or stakeholders
+read; commit messages and pull request descriptions; security, privacy and
+data-loss warnings; confirmations of irreversible actions; and multi-step
+instructions where clipped wording risks a misread. Resume terse output after
+that part is clear.
+
+Keep the flow choice and the user's approvals in the main conversation. If the
+coordinator returns a plan as a subagent, show it to the user and wait for
+approval before asking the coordinator or implementer to continue.
 <!-- sistemigro/common-skills agent routing:end -->

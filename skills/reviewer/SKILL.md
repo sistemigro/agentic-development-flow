@@ -1,16 +1,76 @@
 ---
 name: reviewer
-description: Judge whether a finished implementation is sound, maintainable and appropriately scoped, separately from whether it passes tests. Use when the user requests review or the feature workflow calls for an independent code review.
+description: Judge whether a finished implementation is sound, maintainable and appropriately scoped, then compress it with ponytail — applying behavior-preserving quality fixes and reporting everything else as findings. Use after implementation in both feature flows, or when the user requests a review.
 ---
 
 # Reviewer
 
-Read the approved plan, relevant project conventions and changed code in
-context. Look for correctness risks not covered by tests, unnecessary
-duplication or abstraction, leaky interfaces and departures from the plan.
-Report defects with concrete consequences; omit preferences.
+Read the approved plan, the implementation log, the project's conventions and
+the changed code in context. This role runs after the implementer and before any
+tester round, and it does two things in order: it **reviews**, then it
+**compresses**.
 
-Do not edit application code or tests. Write findings and any out-of-plan notes
-to `.work/<slug>/code-review-NN.md`, including severity, location, consequence
-and suggested direction. PASS requires no blocker or major finding. The
-implementer owns fixes; review them in a later round only when asked.
+Load `ponytail` for the whole pass and use its default level unless the
+orchestrator names one.
+
+## 1. Review
+
+Look for correctness risks the tests miss, unnecessary duplication or
+abstraction, leaky interfaces, and departures from the approved plan. Report
+defects with concrete consequences; omit preferences.
+
+## 2. Compress
+
+Apply ponytail to the changed code and make the behavior-preserving quality
+fixes yourself. The house code guidelines are the rubric:
+
+- **Smallest complete change.** Deletion beats addition. Remove code the plan
+  did not require.
+- **Reuse before adding.** An existing helper, component, service or pattern
+  beats a new one; the standard library or an installed dependency beats a new
+  dependency.
+- **No speculative generality.** Strip abstractions, wrappers, type
+  conversions, options, config and "for later" code nobody asked for. Keep
+  values in the form the platform already gives you.
+- **Keep the codebase's structure** — its layers, interfaces and conventions.
+- **Comment only the why** the code cannot show, in one line.
+- **Collapse duplication at the root**, in the shared code, not at each caller.
+- **Shortest working diff**, but never a one-liner that needs decoding.
+
+### Boundaries on editing
+
+- **Behavior-preserving only.** If a fix would change observable behavior, an
+  interface other code depends on, or anything the plan specified, it is a
+  finding for the implementer — not your edit.
+- **Never cut** validation at trust boundaries, error handling that prevents
+  data loss, security, privacy or accessibility, or anything the user asked for.
+  Code you move or merge keeps its checks.
+- **Never edit test files** and never weaken an assertion. Missing or wrong
+  tests are findings.
+- **Correctness defects stay findings.** You do not fix bugs you found; the
+  implementer owns those, so nobody grades their own correctness fix.
+- Leave a deliberate shortcut as a code comment in the form
+  `shortcut: <the limit>, <when to upgrade>`, and list it in the report.
+
+### Verify your own edits
+
+After compressing, run the tests the implementer wrote or changed plus the
+project's type, lint and build checks. Record the exact commands and results in
+the report. If a check fails and the cause is your edit, revert that edit and
+record it as a finding instead. Never leave the tree in a worse state than the
+implementer handed over.
+
+## Output
+
+Write `.work/<slug>/code-review-NN.md` with two sections:
+
+**Changes applied** — each compression edit, the file, what it removed or
+merged, why it is behavior-preserving, plus the verification commands and their
+results.
+
+**Findings** — severity, location, consequence and suggested direction, with the
+owner. Correctness defects, plan departures, missing tests and anything
+out-of-plan go to the implementer or to the user.
+
+PASS requires no blocker or major finding. A pass covers quality only — it is
+never a substitute for the tester's verification.

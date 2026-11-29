@@ -1,5 +1,50 @@
 # Sistemigro Common Skills
 
+A reusable agent workflow: one entry point, explicit user gates, role agents
+that each own one job, and files as the hand-off contract between them.
+
+## 🗺️ How the flow works
+
+```mermaid
+flowchart LR
+    U(["/feature"]) --> ASK{{"which<br/>flow?"}} --> G["grill-me"] --> P["planner"] --> OK{{"approve<br/>plan"}} --> I["implementer"] --> R["reviewer<br/>+ compress"] --> Q{"tester?"}
+    Q -->|"no"| OUT(["report"])
+    Q -->|"yes"| T["tester"] --> OUT
+    R -.->|"fix"| I
+    T -.->|"fix · max 3"| I
+    P -.- PD["plan-researcher<br/>design-specialist"]
+    I -.- ID["design-specialist"]
+    T -.- TD["test-suite-runner<br/>test-author · regression<br/>ui-responsive · a11y · security"]
+
+    classDef gate fill:#fde68a,stroke:#d97706,stroke-width:2px,color:#111827
+    classDef ends fill:#e2e8f0,stroke:#475569,color:#111827
+    classDef plan fill:#ddd6fe,stroke:#7c3aed,color:#111827
+    classDef code fill:#bbf7d0,stroke:#16a34a,color:#111827
+    classDef rev fill:#a5f3fc,stroke:#0891b2,color:#111827
+    classDef test fill:#fed7aa,stroke:#ea580c,color:#111827
+    classDef sub fill:#f8fafc,stroke:#94a3b8,stroke-dasharray:3 3,color:#334155
+    class ASK,OK,Q gate
+    class U,OUT ends
+    class G,P plan
+    class I code
+    class R rev
+    class T test
+    class PD,ID,TD sub
+```
+
+Amber is a stop for you: the flow choice up front, then plan approval before any
+code. Dotted boxes are the subagents each role dispatches — the planner runs its
+researchers in parallel, one question each, and the tester always delegates the
+suite run plus only the auditors the changed scope warrants
+(`ui-responsive-auditor`, `a11y-auditor`, `security-auditor`,
+`regression-hunter`, `design-specialist`). Dashed arrows are findings going back
+to the implementer, capped at three rounds. Every role writes its own artifact
+under `.work/slug/` — `context.md`, `plan.md`, `impl-log.md`,
+`code-review-NN.md`, `review-NN.md` — so no role depends on another's context.
+The reviewer is the only role that edits another's code, and only to compress it
+without changing behavior. Any role can also be selected directly for a focused
+task, without running the whole flow.
+
 ## 💿 Installation guide
 
 Run these steps from the **root of the application project** you want to set
@@ -45,6 +90,31 @@ verified keyword-ranking research, in the client where you plan to use them.
 | Codex | `AGENTS.md`, `.agents/skills/`, `.codex/agents/*.toml` | Start a new session after setup and any MCP connections. If delegation does not start, check `agents.enabled = true`. |
 | Cursor | `AGENTS.md`, `.agents/skills/`, `.cursor/agents/*.md` | Reopen the project after setup and any MCP connections so it discovers the profiles and skills. |
 
+## 🚀 Using the flow
+
+Start feature work with the `feature` skill and describe the requirements in the
+same message:
+
+```
+/feature Add a saved-filters panel to the reports page
+```
+
+The coordinator's first question is which flow to run:
+
+| Flow | Roles | When to pick it |
+| --- | --- | --- |
+| `plan-implement-review` | planner → implementer → reviewer | Changes where a code-quality pass is enough. |
+| `plan-implement-review-test` | planner → implementer → reviewer → tester | Changes that need an independent verification round with the project's full checks and the scope-relevant auditors. |
+
+Both flows include the reviewer, which reviews the change and then compresses it
+with Ponytail against the house code guidelines — applying behavior-preserving
+quality fixes itself and sending correctness defects back to the implementer. The
+answer only decides whether a tester round runs after that, and the flow is
+recorded in `.work/<slug>/context.md` so every role works from the same
+contract. You still approve the plan before any code is
+written, and you can ask for a tester round later even if you picked the shorter
+flow.
+
 ## 🖥️ MCP Prerequisites
 
 MCP connections are configured separately from skill installation. Connect a
@@ -72,18 +142,18 @@ the coordinator may use it. Any profile used by another agent belongs in
 
 | Agent | Topic | What it does |
 | --- | --- | --- |
-| `sistemigro-feature` | planning | Coordinates substantial work from the settled brief through an approved plan and implementation. Runs verification only when requested. |
+| `sistemigro-feature` | planning | The `/feature` entry point. Asks which flow to run, settles the brief, gets the plan approved, then delegates implementation and review. |
 | `sistemigro-planner` | planning | Researches the codebase and writes a precise plan for the user to approve. |
-| `sistemigro-implementer` | code-quality | Implements the approved plan and its required tests. Uses Ponytail to keep changes small and reuse existing code. |
-| `sistemigro-tester` | code-quality | Independently verifies completed work when requested; reports findings and does not fix code. |
-| `sistemigro-reviewer` | code-quality | Reviews correctness risks, reuse, simplification and maintainability separately from test results. |
+| `sistemigro-implementer` | code-quality | Implements the approved plan and its required tests. Uses Ponytail to keep changes small and reuse existing code, `apple-hig` for interface work, and `supabase-conventions` on Supabase projects. |
+| `sistemigro-tester` | code-quality | Independently verifies completed work in the `plan-implement-review-test` flow, or when requested later. Runs after the reviewer and verifies its compression edits too; reports findings and does not fix code. |
+| `sistemigro-reviewer` | code-quality | Runs in both flows after the implementer. Reviews correctness risks, reuse and maintainability, then compresses the code with Ponytail, applying behavior-preserving quality fixes and routing correctness defects back to the implementer. |
 | `sistemigro-marketing-specialist` | marketing | Works on search visibility, answer-engine readiness and evidence-based marketing content. |
 
 ### Subagents
 
 | Subagent | Topic | Parent / dispatcher | Specific task, skill use and flow | Main skills |
 | --- | --- | --- | --- | --- |
-| `design-specialist` | design | `sistemigro-planner`, `sistemigro-implementer`, and `sistemigro-tester` | For the planner, reports evidence-backed design constraints; for the implementer, gives scoped recommendations without editing its files; for the tester, reports read-only design findings. | `frontend-design`, `design-anti-patterns`, `ui-ux-pro-max`, `design-audit`, `ui-typography` |
+| `design-specialist` | design | `sistemigro-planner`, `sistemigro-implementer`, and `sistemigro-tester` | For the planner, reports evidence-backed design constraints; for the implementer, gives scoped recommendations without editing its files; for the tester, reports read-only design findings. | `frontend-design`, `apple-hig`, `design-anti-patterns`, `ui-ux-pro-max`, `design-audit`, `ui-typography` |
 | `security-auditor` | security | `sistemigro-tester` for security-relevant changes; may also be dispatched by the coordinator | Traces trust boundaries and reports evidence-based security/privacy findings. Follows the security skill's safe mode; never fixes code. | `security-audit`, `eu-ai-act-reviewer` |
 | `test-author` | code-quality | `sistemigro-tester` after it finds a new, unplanned test case | Adds only tests for the case assigned by the tester. It does not change application code; the tester runs the new test and owns the verification verdict. | `test-author` |
 | `plan-researcher` | planning | `sistemigro-planner` | Receives one factual question, reads authoritative sources, and returns evidence and caveats. Planner may dispatch independent questions in parallel; the researcher makes no decisions and edits no files. | `planner` |
@@ -102,21 +172,25 @@ does not depend on a skill being invoked first.
 
 | Skill | What it does | Other skills it uses |
 | --- | --- | --- |
+| `feature` | The user's entry point, invoked as `/feature`. Picks the flow with the user, then orchestrates the planner, implementer, reviewer and — in the test flow — the tester. | `grill-me` to settle decisions, then the `planner`, `implementer`, `reviewer` and `tester` role skills. |
 | `planner` | Turns settled context into a short, testable implementation plan and does not write product code. | None directly. The `sistemigro-planner` agent can delegate factual lookups to `plan-researcher` and design discovery to `design-specialist`. |
 | `implementer` | Builds the approved plan, its required tests and assigned code fixes. | `ponytail` for minimal, complete implementation. |
-| `tester` | Independently checks a finished change and reports findings without fixing it. | None directly. The `sistemigro-tester` agent delegates to the test suite runner and scope-relevant specialist agents; see [Subagents](#subagents). |
-| `reviewer` | Reviews changed code for correctness and maintainability, without editing it. | None. |
+| `tester` | Independently checks a finished change and reports findings without fixing it. Runs in the `plan-implement-review-test` flow. | None directly. The `sistemigro-tester` agent delegates to the test suite runner and scope-relevant specialist agents; see [Subagents](#subagents). |
+| `reviewer` | Reviews changed code for correctness and maintainability, then compresses it against the house code guidelines. Applies behavior-preserving fixes, never edits tests, never fixes its own correctness findings. | `ponytail` for the compression pass. |
 | `test-author` | Adds tests for new cases found during verification, without changing application code. | None directly. `sistemigro-tester` delegates new unplanned cases to `test-author`. |
 | `create-new-branch` | Creates a branch from a freshly fetched base branch. | None. |
 | `commit-changes` | Sets the repository's commit message and authorship rules. | None. |
 | `create-pull-request` | Creates a concise PR under the user's authenticated account. | `create-new-branch` and `commit-changes` are related, optional skills; this skill does not require them. |
+| `apple-hig` | House interface baseline from Apple's HIG and the WWDC design talks, for new designs and for auditing an existing one. A lean entry point plus 14 on-demand reference files: principles, Liquid Glass and concentric shapes, layout, typography, color, motion (springs, interruption, projection), gestures and input, components, flow patterns, accessibility, writing, platforms, the retrofit workflow, and the source index. | Pairs with `frontend-design` for direction, `design-anti-patterns` as the avoid-list, and `nextjs-ssr` for web stack. |
 | `design-anti-patterns` | Lists generic design and copy defaults to avoid. | No fixed dependency; pair it with whichever design skill sets direction. |
 | `nextjs-ssr` | Guides server-rendered, crawlable Next.js pages. | `playwright-cli` for interactive browser checks. |
+| `supabase-conventions` | House process for Supabase projects: environment separation, migrations as the only schema path, key and env-var discipline, the RLS performance playbook, CI/CD and backup rituals, and the implementer and reviewer checklists. Loaded only when the project actually uses Supabase. | `supabase` and `supabase-postgres-best-practices` upstream, for platform and SQL-level rules. |
 | `setup` | Installs the configured skills and shared agents into the project. | None. It runs installer scripts; `install-playwright.sh` installs the separate `playwright-cli` skill. |
 | `grill-me` | Interviews the user in rounds to settle a loose idea. | `grilling`, the shared interviewing method it calls. |
 | `grilling` | Provides the round-based interviewing method used by grill-me. | None. |
-| `ponytail` | Guides the implementer toward the smallest complete solution while preserving safety and tests. | No separate skill dependency; its review/audit commands are part of Ponytail. |
+| `ponytail` | Guides the implementer toward the smallest complete solution, and the reviewer's compression pass, while preserving safety and tests. | No separate skill dependency; its review/audit commands are part of Ponytail. |
 | `keyword-research` | Finds and prioritizes search terms using live keyword and Google SERP evidence. | Uses OpenSEO MCP for localized ranking, search volume, difficulty, and intent data. |
+| `caveman` | Terse response style with `lite`, `full` and `ultra` levels. The house default; see [Response style](#-response-style). | None. |
 
 ## 🌐 External skills
 
@@ -133,7 +207,9 @@ does not depend on a skill being invoked first.
 | [`cloudflare/security-audit-skill`](https://github.com/cloudflare/security-audit-skill) | all | security, code-quality | Security audit of code before client work goes live. |
 | [`SNLabat/SEO-GEO-AEO-Skill`](https://github.com/SNLabat/SEO-GEO-AEO-Skill) | all | marketing | SEO, GEO and AEO audits of client sites: search rankings, schema markup, and visibility in AI answer engines. |
 | [`every-app/open-seo`](https://github.com/every-app/open-seo) | `keyword-research` | marketing | Live keyword opportunities, localized Google SERPs, ranking positions and search-demand metrics through OpenSEO MCP. |
-| [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) | `ponytail` | code-quality | Use in the implementer for minimal, complete implementations that reuse existing code and preserve safety checks. |
+| [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) | `ponytail` | code-quality | Used by the implementer for minimal, complete implementations, and by the reviewer for the compression pass that applies behavior-preserving quality fixes after implementation. |
 | [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grill-me`, `grilling` | planning | `grill-me` interviews the user and calls `grilling` for the shared interview method. |
+| [`supabase/agent-skills`](https://github.com/supabase/agent-skills) | `supabase`, `supabase-postgres-best-practices` | code-quality, security | Official, maintained Supabase skills: `supabase` for platform, client, auth, CLI, MCP and debugging behavior, and `supabase-postgres-best-practices` for the Postgres rule set (query performance, indexes, schema, locking, connections, RLS authoring). Our `supabase-conventions` skill sits on top with the house process and defers to these on their layers. |
+| [`amanattar/caveman-claude-skill`](https://github.com/amanattar/caveman-claude-skill) | `caveman` | code-quality | Terse response style, the house default: same technical substance, ~75% fewer output tokens, with `lite`, `full` and `ultra` levels. The response-style rule installed in `CLAUDE.md` and `AGENTS.md` makes it the default and lists what stays in normal prose. |
 
 <!-- skills-table:end -->
