@@ -1,0 +1,38 @@
+{
+  "name": "agentic-flow",
+  "displayName": "Agentic Development Flow",
+  "version": "0.1.0",
+  "description": "Planning, implementation, review and verification as separate role agents, with your approval gates between them and files as the hand-off contract.",
+  "author": {
+    "name": "Sistemigro",
+    "url": "https://github.com/sistemigro"
+  },
+  "homepage": "https://github.com/sistemigro/agentic-development-flow",
+  "repository": "https://github.com/sistemigro/agentic-development-flow",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "workflow",
+    "planning",
+    "code-review",
+    "testing",
+    "design"
+  ],
+  "agents": [
+    "./skills/setup/agents/a11y-auditor.md",
+    "./skills/setup/agents/design-specialist.md",
+    "./skills/setup/agents/keyword-opportunity-researcher.md",
+    "./skills/setup/agents/plan-researcher.md",
+    "./skills/setup/agents/regression-hunter.md",
+    "./skills/setup/agents/security-auditor.md",
+    "./skills/setup/agents/sistemigro-feature.md",
+    "./skills/setup/agents/sistemigro-implementer.md",
+    "./skills/setup/agents/sistemigro-marketing-specialist.md",
+    "./skills/setup/agents/sistemigro-planner.md",
+    "./skills/setup/agents/sistemigro-reviewer.md",
+    "./skills/setup/agents/sistemigro-tester.md",
+    "./skills/setup/agents/test-author.md",
+    "./skills/setup/agents/test-suite-runner.md",
+    "./skills/setup/agents/ui-responsive-auditor.md"
+  ]
+}

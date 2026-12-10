@@ -1,0 +1,40 @@
+name: Plugin evals
+
+# Eval runs call the model with the repository's credentials and cost money, so
+# they never run on a push or a pull request. Trigger them by hand after a change
+# to the agents, the role skills or the routing instructions.
+on:
+  workflow_dispatch:
+    inputs:
+      threshold:
+        description: Minimum score per case
+        default: "0.8"
+      max_cost_usd:
+        description: Ceiling on the run's estimated cost
+        default: "20"
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: |
+          claude plugin eval . \
+            --trust-plugin \
+            --json results.json \
+            --threshold "${{ inputs.threshold }}" \
+            --model claude-sonnet-5 \
+            --judge-model claude-haiku-4-5 \
+            --no-publish \
+            --max-cost-usd "${{ inputs.max_cost_usd }}"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: results.json
