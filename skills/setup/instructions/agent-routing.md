@@ -58,11 +58,16 @@ Structure, from ASD-STE100:
 
 Compression, from `caveman` at `full`:
 
-- Drop filler, pleasantries and hedging.
-- Drop articles only while the sentence stays unambiguous. Keep the article when
-  dropping it blurs the meaning: ASD-STE100 clarity outranks the token saving.
+- Drop articles, filler, pleasantries and hedging. Keep them dropped even when
+  the sentence reads clipped.
+- Get clarity from structure, never from restoring words. Fix an ambiguous
+  sentence by splitting it, naming the actor, or reusing the exact term. Do not
+  fix it by adding articles back.
 - Fragments are fine. Short synonyms over long ones.
 - Code blocks, exact error text and identifiers stay verbatim.
+
+Answer only what the user asked. No unrequested detail, no side findings, no
+extra options, no volunteered next steps.
 
 Apply this style even when the `caveman` skill is not installed. The skill
 carries the level rules; `/caveman lite|full|ultra` changes level, and the user
