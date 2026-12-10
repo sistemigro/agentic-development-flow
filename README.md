@@ -276,7 +276,7 @@ node scripts/sync-readme.mjs --check  # the external-skills table matches skills
 claude plugin validate .              # authoritative schema check for the manifests
 ```
 
-The first three run on every push and pull request. `claude plugin validate`
+Run them before you push; the repository has no CI. `claude plugin validate`
 reports one expected warning: the repository's own root `CLAUDE.md` is a
 development instruction file, and a plugin never loads one as context.
 
@@ -294,5 +294,5 @@ claude plugin eval . --ablation none      # skip the baseline arm while iteratin
 ```
 
 Each run calls the model with your credentials and counts against your usage, so
-the suite never runs on a push. The **Plugin evals** workflow runs it on manual
-dispatch, with a cost ceiling and a score threshold.
+run the suite deliberately — after changing the agents, the role skills or the
+routing instructions — and cap it with `--max-cost-usd` and `--threshold`.
