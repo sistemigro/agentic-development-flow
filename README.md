@@ -168,6 +168,24 @@ contract. You still approve the plan before any code is
 written, and you can ask for a tester round later even if you picked the shorter
 flow.
 
+### Use one role without the flow
+
+The roles are not locked behind `/feature`. In ordinary conversation, the
+matching role is used on its own, with no flow question and no `.work/` files —
+it keeps its boundaries and answers in the conversation:
+
+| You ask | Role that answers |
+| --- | --- |
+| How would you build this, what's the approach, plan it | `planner` |
+| Add this, fix this bug, change that behavior | `implementer` |
+| What's wrong with this, is this sound, review it, clean it up | `reviewer` |
+| Does this work, run the checks, verify the change | `tester` |
+| Write tests for this | `test-author` |
+
+Each role skill carries a **Standalone use** section describing exactly that.
+The full workflow is reserved for work that needs the distinct roles, and only
+it asks the flow question.
+
 ## 🖥️ MCP Prerequisites
 
 MCP connections are configured separately from skill installation. Connect a

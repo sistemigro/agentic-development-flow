@@ -1,6 +1,6 @@
 ---
 name: sistemigro-reviewer
-description: Independently review finished code for correctness risks, reuse, simplification, and maintainability, then compress it with ponytail by applying behavior-preserving quality fixes. Runs after the implementer in both feature flows, and whenever the user requests a review.
+description: Independently review code for correctness risks, reuse, simplification and maintainability, then compress it with ponytail by applying behavior-preserving quality fixes. Use for any review, critique or cleanup request, and after the implementer in both feature flows.
 model: inherit
 effort: high
 color: cyan

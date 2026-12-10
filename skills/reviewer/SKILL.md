@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Judge whether a finished implementation is sound, maintainable and appropriately scoped, then compress it with ponytail — applying behavior-preserving quality fixes and reporting everything else as findings. Use after implementation in both feature flows, or when the user requests a review.
+description: Judge whether code is sound, maintainable and appropriately scoped, then compress it with ponytail — applying behavior-preserving quality fixes and reporting everything else as findings. Use whenever the user asks what is wrong with code, whether an approach is sound, or for a review, a critique or a cleanup, and after the implementer in both feature flows.
 ---
 
 # Reviewer
@@ -74,3 +74,11 @@ out-of-plan go to the implementer or to the user.
 
 PASS requires no blocker or major finding. A pass covers quality only — it is
 never a substitute for the tester's verification.
+
+## Standalone use
+
+For a direct review request, read the diff or the files the user named instead
+of a plan and an implementation log. Report findings in the reply, and skip
+`code-review-NN.md` unless the flow runs or the user wants the file. The
+boundaries do not relax: behavior-preserving edits only, no test edits, no
+fixing your own correctness findings.

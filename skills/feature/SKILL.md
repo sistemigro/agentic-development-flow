@@ -25,12 +25,18 @@ options:
 - `plan-implement-review` — planner, implementer, reviewer.
 - `plan-implement-review-test` — planner, implementer, reviewer, tester.
 
-Ask this every time this workflow starts, including for a small request, and
-wait for the answer before taking any other step. The answer decides only
-whether a tester verification round runs; the reviewer runs in both flows. If
-the user already named a flow in the request, treat that as the answer instead
-of asking again. Never choose on the user's behalf, and do not switch flows
-later unless the user asks.
+Ask this every time this workflow starts, and wait for the answer before taking
+any other step. The answer decides only whether a tester verification round
+runs; the reviewer runs in both flows. If the user already named a flow in the
+request, treat that as the answer instead of asking again. Never choose on the
+user's behalf, and do not switch flows later unless the user asks.
+
+The question belongs to this workflow only. A question, a contained edit, a
+one-off review, a plan the user asked for on its own — none of those start the
+workflow, so none of them gets the flow question. Use the single role that fits
+and keep its boundaries; each role skill has a Standalone use section for
+exactly that. Start this workflow when the work needs distinct planning,
+implementation and review roles, and say so when you do.
 
 ## 2. Decide where the work happens
 

@@ -30,8 +30,18 @@ user does not need to name an agent or invoke a skill to activate this workflow.
   `test-author`. The tester also delegates suite execution and only
   the other auditors relevant to the changed scope.
 
+- Every role also works on its own, without `/feature` and without the flow
+  question. Send a plan or approach request to `sistemigro-planner`, a coding
+  request to `sistemigro-implementer`, a review, critique or cleanup to
+  `sistemigro-reviewer`, a does-this-work question to `sistemigro-tester`, and a
+  test request to `test-author`. Each role skill has a Standalone use section:
+  the role keeps its boundaries, skips the `.work/<slug>/` artifacts, and
+  reports in the conversation. Reserve the whole workflow for work that needs
+  the distinct roles.
+
 Do not delegate contained edits, simple questions, or routine work when an agent
-would add overhead, and do not ask the flow question for work that small.
+would add overhead; load the matching role skill in the current session instead.
+Do not ask the flow question for work that small.
 Respect the user's approvals and scope. If a host cannot
 spawn a named profile, read its definition from the setup skill's `agents/`
 directory (commonly `.agents/skills/setup/agents/`, `.claude/skills/setup/agents/`,

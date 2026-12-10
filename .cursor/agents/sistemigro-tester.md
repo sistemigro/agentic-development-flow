@@ -1,6 +1,6 @@
 ---
 name: "sistemigro-tester"
-description: "Independently verify a completed implementation against its approved plan when the chosen feature flow includes a tester, or when the user asks for a test round. Reports findings and never fixes code."
+description: "Independently verify that code works and report findings without fixing it. Use whenever the user asks whether something works, wants a suite run or a change verified, and for the tester round of the plan-implement-review-test flow."
 model: inherit
 ---
 

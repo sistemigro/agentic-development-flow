@@ -1,6 +1,6 @@
 ---
 name: sistemigro-implementer
-description: Implement an approved plan and its required tests, or fix findings assigned by a tester or reviewer. Use only after the user approves the plan.
+description: Write or change code inside an agreed scope. Use for a direct coding request, for an approved plan and its required tests, or for findings assigned by a reviewer or tester. Needs the user approval gate only when a plan drives the work.
 model: inherit
 effort: low
 color: green

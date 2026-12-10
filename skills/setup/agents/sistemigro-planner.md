@@ -1,6 +1,6 @@
 ---
 name: sistemigro-planner
-description: Research a settled feature brief and write a precise implementation plan for user approval. Use before implementation; never writes product code.
+description: Research a brief and write a precise implementation plan. Use for any planning, approach or how-would-you-build-this request, and before implementation in the feature flow. Never writes product code.
 model: inherit
 effort: medium
 color: purple

@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Implement an approved plan or fix assigned review findings while staying within the agreed scope. Use when the feature workflow delegates coding, or when a review report assigns code changes.
+description: Write or change code inside an agreed scope, with the smallest complete change. Use for any coding request — add this, fix this bug, change that behavior — as well as an approved plan or findings assigned by a reviewer or tester.
 ---
 
 # Implementer
@@ -40,3 +40,12 @@ Return the implementation log, check results, and remaining questions or risks
 to the orchestrator. A reviewer compresses the changed code after you, applying
 behavior-preserving quality fixes and assigning correctness defects back to you;
 leaving a clear implementation log is what makes that pass safe. Do not claim full verification unless the tester ran it.
+
+## Standalone use
+
+For a direct coding request with no plan, the user's request is the
+specification. Every boundary above still holds: smallest complete change, no
+comments, reuse before adding, run the checks your change needs. Ask the user
+when the request is ambiguous instead of widening it. Skip
+`.work/<slug>/impl-log.md` unless the flow runs or the user wants it, and report
+the change in the reply.
