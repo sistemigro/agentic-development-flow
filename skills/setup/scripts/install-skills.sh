@@ -2,11 +2,15 @@
 # Install or refresh skills listed in a skills.txt-style list, plus native
 # Claude Code, Codex, and Cursor agent definitions.
 #
-# Usage: install-skills.sh [list-file]
+# Usage: install-skills.sh [--global] [list-file]
 #   list-file defaults to skills.txt next to this script's skill directory.
 #
-# Installs at project scope. Claude Code uses .claude/skills; Codex and Cursor
-# use .agents/skills. Run it from the project root.
+# Installs at project scope by default. Claude Code uses .claude/skills; Codex
+# and Cursor use .agents/skills. Run it from the project root.
+#
+# With --global, skills install at user scope instead (~/.claude/skills and
+# ~/.agents/skills) and apply to every project, and the native agents and
+# routing instructions are written to the user-level locations too.
 #
 # The whole body lives in main() on purpose: the list includes this repository,
 # so a run can overwrite this very file. Bash reads a script incrementally, but
@@ -17,9 +21,24 @@ set -uo pipefail
 log=""
 
 main() {
-  local here LIST ok failed line repo skills s agent_status
+  local here LIST ok failed line repo skills s agent_status scope
+  local -a scope_args=() agent_args=()
   here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-  LIST="${1:-$here/../skills.txt}"
+
+  scope="project"
+  local -a positional=()
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --global) scope="global"; shift ;;
+      *) positional+=("$1"); shift ;;
+    esac
+  done
+  if [[ "$scope" == "global" ]]; then
+    scope_args+=(-g)
+    agent_args+=(--global)
+  fi
+
+  LIST="${positional[0]:-$here/../skills.txt}"
 
   if [[ ! -f "$LIST" ]]; then
     echo "No skill list found at: $LIST" >&2
@@ -40,7 +59,7 @@ main() {
     [[ -z "${line// }" || "$line" == \#* ]] && continue
     read -r repo skills <<<"$line"
 
-    local -a args=(add "$repo" -a claude-code -a codex -a cursor -y)
+    local -a args=(add "$repo" -a claude-code -a codex -a cursor -y ${scope_args[@]+"${scope_args[@]}"})
     if [[ -n "${skills:-}" ]]; then
       for s in $skills; do args+=(--skill "$s"); done
     else
@@ -59,7 +78,7 @@ main() {
     fi
   done <"$LIST"
 
-  if ! bash "$here/install-agents.sh"; then
+  if ! bash "$here/install-agents.sh" ${agent_args[@]+"${agent_args[@]}"}; then
     agent_status=1
   fi
 
@@ -69,7 +88,11 @@ main() {
   fi
 
   echo
-  echo "$ok installed, $failed failed (Claude Code, Codex, Cursor; project: $PWD)"
+  if [[ "$scope" == "global" ]]; then
+    echo "$ok installed, $failed failed (Claude Code, Codex, Cursor; global: $HOME)"
+  else
+    echo "$ok installed, $failed failed (Claude Code, Codex, Cursor; project: $PWD)"
+  fi
   [[ $failed -eq 0 && $agent_status -eq 0 ]]
 }
 

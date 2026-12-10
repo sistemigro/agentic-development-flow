@@ -43,10 +43,34 @@ Playwright Agent CLI for the project.
 
 4. Tell the user to start a new session so the newly installed skills are loaded.
 
+## Global installation
+
+Pass `--global` to install once for every project instead of per project:
+
+```bash
+bash "$SKILL_DIR/scripts/install-all.sh" --global "$SKILL_DIR/skills.txt"
+```
+
+At that scope skills install to `~/.claude/skills/` and `~/.agents/skills/`,
+native agents to `~/.claude/agents/`, `~/.cursor/agents/` and
+`~/.codex/agents/`, and the routing block to each host's user-level
+instructions file: `~/.claude/CLAUDE.md` for Claude Code and
+`~/.codex/AGENTS.md` for Codex. A repo-root `CLAUDE.md` or `AGENTS.md` name is
+only read inside a project, which is why the global targets differ.
+
+Playwright is skipped in global mode. It writes a `.playwright/` directory and
+browser configuration for a single project, so run
+`scripts/install-playwright.sh` from a project root when that project needs it.
+
+Project scope wins over global scope in every host, so a project can still
+override a globally installed skill or agent by shipping its own copy under the
+same name.
+
 ## Notes
 
-- Installs are project scoped. Codex and Cursor discover skills in
-  `./.agents/skills/`; Claude Code discovers skills in `./.claude/skills/`.
+- Installs are project scoped unless `--global` is passed. Codex and Cursor
+  discover skills in `./.agents/skills/`; Claude Code discovers skills in
+  `./.claude/skills/`.
 - Shared agents are rendered into `./.claude/agents/` (Claude Code Markdown),
   `./.cursor/agents/` (Cursor Markdown), and `./.codex/agents/` (Codex TOML).
   Setup refreshes files managed by this repository and preserves same-name

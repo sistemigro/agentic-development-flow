@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Add or refresh the managed prompt-routing block without replacing project rules.
-import { readFile, writeFile, lstat } from 'node:fs/promises';
+import { readFile, writeFile, lstat, mkdir } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -8,7 +9,17 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const templatePath = path.resolve(here, '../instructions/agent-routing.md');
 const startMarker = '<!-- sistemigro/common-skills agent routing:start -->';
 const endMarker = '<!-- sistemigro/common-skills agent routing:end -->';
-const targets = ['AGENTS.md', 'CLAUDE.md'];
+// Project scope keeps both files at the repo root. Global scope has to use each
+// host's own user-level instructions file: Claude Code reads ~/.claude/CLAUDE.md
+// and Codex reads ~/.codex/AGENTS.md. A repo-root name would be ignored there.
+const useGlobal = process.argv.includes('--global');
+const projectTargets = ['AGENTS.md', 'CLAUDE.md'];
+const globalTargets = [
+  path.join(os.homedir(), '.codex', 'AGENTS.md'),
+  path.join(os.homedir(), '.claude', 'CLAUDE.md'),
+];
+const targets = useGlobal ? globalTargets : projectTargets;
+const scopeLabel = useGlobal ? 'global' : 'project';
 
 function mergeInstructions(existing, managedBlock, target) {
   const startCount = existing.split(startMarker).length - 1;
@@ -32,6 +43,11 @@ function mergeInstructions(existing, managedBlock, target) {
 
 async function main() {
   const managedBlock = (await readFile(templatePath, 'utf8')).trim();
+  if (useGlobal) {
+    for (const target of targets) {
+      await mkdir(path.dirname(target), { recursive: true });
+    }
+  }
   let updatedCount = 0;
   let unchangedCount = 0;
   let failedCount = 0;
@@ -61,9 +77,9 @@ async function main() {
     }
   }
 
-  if (unchangedCount) console.log(`  ${unchangedCount} project instruction file(s) already up to date`);
+  if (unchangedCount) console.log(`  ${unchangedCount} ${scopeLabel} instruction file(s) already up to date`);
   if (failedCount) {
-    console.error(`${failedCount} project instruction file(s) could not be updated.`);
+    console.error(`${failedCount} ${scopeLabel} instruction file(s) could not be updated.`);
     process.exitCode = 1;
   } else if (updatedCount === 0) {
     console.log('  agent routing instructions already current');

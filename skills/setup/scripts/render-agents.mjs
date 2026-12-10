@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Keep skills/setup/agents as the source of truth and render host-native agents.
 import { readdir, readFile, mkdir, writeFile, unlink } from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +23,9 @@ const renamedAgents = [
   'a11y-auditor',
   'regression-hunter',
 ];
+
+const useGlobal = process.argv.includes('--global');
+const baseDir = useGlobal ? os.homedir() : process.cwd();
 
 function selectTargets() {
   const option = process.argv.find((arg) => arg.startsWith('--only='));
@@ -95,7 +99,7 @@ async function main() {
   let failures = 0;
 
   for (const target of selectedTargets) {
-    const targetDir = path.resolve(process.cwd(), target.dir);
+    const targetDir = path.resolve(baseDir, target.dir);
     try {
       await mkdir(targetDir, { recursive: true });
     } catch (error) {
@@ -130,7 +134,7 @@ async function main() {
           throw error;
         });
         if (existing !== null && !existing.includes(managedMarker)) {
-          console.log(`  ! preserved existing custom agent: ${path.relative(process.cwd(), outputPath)}`);
+          console.log(`  ! preserved existing custom agent: ${path.relative(baseDir, outputPath)}`);
           conflicts += 1;
           continue;
         }
@@ -138,7 +142,7 @@ async function main() {
         installed += 1;
         installedNames.add(outputName);
       } catch (error) {
-        console.error(`  ! could not install ${path.relative(process.cwd(), outputPath)}: ${error.message}`);
+        console.error(`  ! could not install ${path.relative(baseDir, outputPath)}: ${error.message}`);
         failures += 1;
       }
     }
@@ -156,22 +160,22 @@ async function main() {
         });
         if (existing === null) continue;
         if (!existing.includes(managedMarker)) {
-          console.log(`  ! preserved legacy custom agent: ${path.relative(process.cwd(), oldPath)}`);
+          console.log(`  ! preserved legacy custom agent: ${path.relative(baseDir, oldPath)}`);
           conflicts += 1;
           continue;
         }
         await unlink(oldPath);
-        console.log(`  removed renamed managed agent: ${path.relative(process.cwd(), oldPath)}`);
+        console.log(`  removed renamed managed agent: ${path.relative(baseDir, oldPath)}`);
       } catch (error) {
-        console.error(`  ! could not remove ${path.relative(process.cwd(), oldPath)}: ${error.message}`);
+        console.error(`  ! could not remove ${path.relative(baseDir, oldPath)}: ${error.message}`);
         failures += 1;
       }
     }
-    console.log(`  ${target.host}: ${target.dir}/`);
+    console.log(`  ${target.host}: ${path.join(baseDir, target.dir)}/`);
   }
 
   const hostList = selectedTargets.map((target) => target.host).join(', ');
-  console.log(`${installed} native agent file(s) installed for ${hostList}.`);
+  console.log(`${installed} native agent file(s) installed for ${hostList} (${useGlobal ? 'global' : 'project'}: ${baseDir}).`);
   if (conflicts > 0 || failures > 0) {
     if (conflicts > 0) console.error(`${conflicts} name conflict(s): rename the custom file or add the managed marker before refreshing.`);
     if (failures > 0) console.error(`${failures} agent file(s) could not be installed.`);
