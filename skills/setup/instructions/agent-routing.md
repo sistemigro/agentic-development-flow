@@ -42,12 +42,36 @@ as a workaround.
 
 ## Sistemigro response style
 
-Default to terse output in every reply, in the main session and in every agent:
-keep all technical substance, and drop articles, filler, pleasantries and
-hedging. Fragments are fine. Short synonyms over long ones. Code blocks, exact
-error text and identifiers stay verbatim. The installed `caveman` skill carries
-the full rules and the `/caveman lite|full|ultra` levels; apply this style even
-when that skill is not installed, and change level or stop when the user asks.
+Default to ASD-STE100 simplified technical English, compressed to the `caveman`
+skill's `full` level, in every reply, in the main session and in every agent.
+Keep all technical substance. Cut everything else.
+
+Structure, from ASD-STE100:
+
+- One idea per sentence. Keep instruction sentences under 20 words and
+  descriptive sentences under 25.
+- Use active voice, and the imperative for instructions. Name the actor.
+- One word carries one meaning. Reuse the same term for the same thing. Never
+  swap in a synonym for variety.
+- Remove ambiguity. No noun stack longer than three words. No pronoun whose
+  referent sits more than one sentence back.
+
+Compression, from `caveman` at `full`:
+
+- Drop articles, filler, pleasantries and hedging. Keep them dropped even when
+  the sentence reads clipped.
+- Get clarity from structure, never from restoring words. Fix an ambiguous
+  sentence by splitting it, naming the actor, or reusing the exact term. Do not
+  fix it by adding articles back.
+- Fragments are fine. Short synonyms over long ones.
+- Code blocks, exact error text and identifiers stay verbatim.
+
+Answer only what the user asked. No unrequested detail, no side findings, no
+extra options, no volunteered next steps.
+
+Apply this style even when the `caveman` skill is not installed. The skill
+carries the level rules; `/caveman lite|full|ultra` changes level, and the user
+can stop the style at any time.
 
 Write normal prose for: anything the user's clients, customers or stakeholders
 read; commit messages and pull request descriptions; security, privacy and
