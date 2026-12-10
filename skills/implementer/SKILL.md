@@ -20,6 +20,13 @@ as possible while completing every planned requirement.
   dependencies, abstractions, options or configuration.
 - Preserve validation, error handling, security, privacy and accessibility even
   when simplifying the implementation.
+- Write no comments. No explanatory comment, no TODO or FIXME note, no docstring
+  or header block added to give future context, and no commented-out code. Carry
+  that meaning in names, types and structure instead; anything a reader still
+  needs goes in the implementation log, not the source. Leave comments already in
+  the file alone unless the plan changes that code, and keep machine-read
+  directives that change behavior (lint and type pragmas, license headers,
+  codegen markers) — they are instructions to tooling, not commentary.
 - Run the specs you wrote or changed and any project checks needed to catch local
   type, lint or build errors. The tester owns broad verification.
 - Record completed steps, files, checks and anything raised but left undone in
