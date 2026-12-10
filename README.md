@@ -7,7 +7,7 @@ that each own one job, and files as the hand-off contract between them.
 
 ```mermaid
 flowchart LR
-    U(["/feature"]) --> ASK{{"which<br/>flow?"}} --> G["grill-me"] --> P["planner"] --> OK{{"approve<br/>plan"}} --> I["implementer"] --> R["reviewer<br/>+ compress"] --> Q{"tester?"}
+    U(["/feature"]) --> ASK{{"which<br/>flow?"}} --> G["grilling"] --> P["planner"] --> OK{{"approve<br/>plan"}} --> I["implementer"] --> R["reviewer<br/>+ compress"] --> Q{"tester?"}
     Q -->|"no"| OUT(["report"])
     Q -->|"yes"| T["tester"] --> OUT
     R -.->|"fix"| I
@@ -243,7 +243,7 @@ does not depend on a skill being invoked first.
 
 | Skill | What it does | Other skills it uses |
 | --- | --- | --- |
-| `feature` | The user's entry point, invoked as `/feature`. Picks the flow with the user, then orchestrates the planner, implementer, reviewer and — in the test flow — the tester. | `grill-me` to settle decisions, then the `planner`, `implementer`, `reviewer` and `tester` role skills. |
+| `feature` | The user's entry point, invoked as `/feature`. Picks the flow with the user, then orchestrates the planner, implementer, reviewer and — in the test flow — the tester. | `grilling` to settle decisions, then the `planner`, `implementer`, `reviewer` and `tester` role skills. |
 | `planner` | Turns settled context into a short, testable implementation plan and does not write product code. | None directly. The `sistemigro-planner` agent can delegate factual lookups to `plan-researcher` and design discovery to `design-specialist`. |
 | `implementer` | Builds the approved plan, its required tests and assigned code fixes. | `ponytail` for minimal, complete implementation. |
 | `tester` | Independently checks a finished change and reports findings without fixing it. Runs in the `plan-implement-review-test` flow. | None directly. The `sistemigro-tester` agent delegates to the test suite runner and scope-relevant specialist agents; see [Subagents](#subagents). |
@@ -257,8 +257,8 @@ does not depend on a skill being invoked first.
 | `nextjs-ssr` | Guides server-rendered, crawlable Next.js pages. | `playwright-cli` for interactive browser checks. |
 | `supabase-conventions` | House process for Supabase projects: environment separation, migrations as the only schema path, key and env-var discipline, the RLS performance playbook, CI/CD and backup rituals, and the implementer and reviewer checklists. Loaded only when the project actually uses Supabase. | `supabase` and `supabase-postgres-best-practices` upstream, for platform and SQL-level rules. |
 | `setup` | Installs the configured skills and shared agents into the project. | None. It runs installer scripts; `install-playwright.sh` installs the separate `playwright-cli` skill. |
-| `grill-me` | Interviews the user in rounds to settle a loose idea. | `grilling`, the shared interviewing method it calls. |
-| `grilling` | Provides the round-based interviewing method used by grill-me. | None. |
+| `grill-me` | Your own entry point for the interview, as `/grill-me`. It sets `disable-model-invocation`, so no agent can call it. | `grilling`, which carries the method. |
+| `grilling` | The round-based interview the flow uses to settle decisions before planning. Agents invoke this one. | None. |
 | `ponytail` | Guides the implementer toward the smallest complete solution, and the reviewer's compression pass, while preserving safety and tests. | No separate skill dependency; its review/audit commands are part of Ponytail. |
 | `keyword-research` | Finds and prioritizes search terms using live keyword and Google SERP evidence. | Uses OpenSEO MCP for localized ranking, search volume, difficulty, and intent data. |
 | `caveman` | Terse response style with `lite`, `full` and `ultra` levels. The house default; see [Response style](#-response-style). | None. |

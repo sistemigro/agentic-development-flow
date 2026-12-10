@@ -94,11 +94,20 @@ re-reading every artifact.
 
 ## 4. Settle decisions
 
-For a substantial or ambiguous request, invoke `grill-me` in the current
-conversation before planning. Ask questions in rounds, grouped by dependency, and
-continue until the remaining decisions are settled or explicitly recorded as
-unresolved. Do not grill a contained change whose scope is already clear. Add
-settled decisions to `context.md`.
+For a substantial or ambiguous request, load the `grilling` skill in the current
+conversation before planning. Invoke `grilling`, not `grill-me`: `grill-me` sets
+`disable-model-invocation`, so it is the user's own entry point and no agent can
+call it. Both skills run the same interview.
+
+Ask the questions in rounds, grouped by dependency, each round in the main
+conversation, and wait for the user's answers before the next round. The
+decisions are the user's; look up facts yourself instead of asking. A role
+running as a subagent has no user to ask, so it returns the round to the parent
+and never answers its own questions.
+
+Continue until the remaining decisions are settled or recorded as unresolved.
+Skip the interview only when no consequential decision is open, and then record
+in `context.md` what you assumed. Add every settled decision to `context.md`.
 
 ## 5. Plan and get approval
 

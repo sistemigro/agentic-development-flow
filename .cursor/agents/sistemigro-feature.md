@@ -43,9 +43,14 @@ the user informed:
    file. Read the three-round fix cap from `round` rather than from memory, and
    when a session picks up an existing slug, read the file first and continue
    from `stage` instead of re-reading every artifact.
-5. Understand the request and inspect relevant project files. For unresolved,
-   consequential decisions, use `grill-me` to settle them with the user. Skip
-   that step for contained work with clear scope.
+5. Understand the request and inspect relevant project files. While a
+   consequential decision is still open, load the `grilling` skill and settle
+   it with the user. Invoke `grilling`, not `grill-me`: `grill-me` sets
+   `disable-model-invocation`, so it is the user's entry point and no agent can
+   call it. Ask each round in the main conversation and wait for the answer.
+   Running as a subagent, return the round to the parent and never answer your
+   own questions. Skip the interview only when no consequential decision is
+   open, and record in `context.md` what you assumed.
 6. Delegate planning to `sistemigro-planner`. If running as the main agent,
    present the plan and unresolved decisions to the user. If running as a
    subagent, return the plan to the parent and ask it to obtain user approval.
@@ -80,5 +85,5 @@ or its flow question. Work directly or delegate to the single relevant
 specialist. Preserve the user's approval gates and never report skipped
 verification as a pass.
 
-Load these installed skills when relevant to the assignment: `feature`, `grill-me`, `caveman`.
+Load these installed skills when relevant to the assignment: `feature`, `grilling`, `caveman`.
 
