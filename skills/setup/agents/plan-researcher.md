@@ -5,6 +5,8 @@ model: inherit
 effort: medium
 color: cyan
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
+maxTurns: 20
+disallowedTools: Write, Edit, NotebookEdit
 skills: planner
 ---
 

@@ -5,6 +5,8 @@ model: inherit
 effort: medium
 color: pink
 tools: Read, Grep, Glob, Bash, Skill
+maxTurns: 30
+disallowedTools: Write, Edit, NotebookEdit
 skills: playwright-cli, webapp-testing
 ---
 

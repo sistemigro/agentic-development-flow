@@ -5,6 +5,8 @@ model: inherit
 effort: low
 color: blue
 tools: Read, Grep, Glob, Bash
+maxTurns: 25
+disallowedTools: Write, Edit, NotebookEdit
 skills: tester, webapp-testing
 ---
 

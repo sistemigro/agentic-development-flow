@@ -23,29 +23,48 @@ the user informed:
    already names a flow, treat that as the answer. If running as a subagent and
    the assignment does not state the flow, return the question to the parent
    instead of guessing.
-2. Pick a short kebab-case slug and record the chosen flow and the user's
+2. Move the flow into a git worktree before the first edit, with the
+   `EnterWorktree` tool. Every subagent inherits that isolation, so the
+   implementer, the reviewer and the tester share one checkout while the user's
+   main tree stays clean. Do not put `isolation: worktree` on a single role
+   instead: each dispatch would get its own fresh worktree branched from the
+   default branch, and the later roles would read a tree without the
+   implementer's work. Work in place when the user asks for that, or when the
+   host has no worktree tool, and report which it was.
+3. Pick a short kebab-case slug and record the chosen flow and the user's
    request in `.work/<slug>/context.md`. Every role reads and writes its
    artifacts under that directory.
-3. Understand the request and inspect relevant project files. For unresolved,
+4. Keep `.work/<slug>/state.json` current as the flow advances, with `slug`,
+   `flow`, `stage`, `round`, `worktree`, `plan`, `plan_approved`, `artifacts`
+   and `verdicts`. `stage` is one of `brief`, `plan`, `awaiting-approval`,
+   `implement`, `review`, `test`, `done` or `blocked`. No other role writes that
+   file. Read the three-round fix cap from `round` rather than from memory, and
+   when a session picks up an existing slug, read the file first and continue
+   from `stage` instead of re-reading every artifact.
+5. Understand the request and inspect relevant project files. For unresolved,
    consequential decisions, use `grill-me` to settle them with the user. Skip
    that step for contained work with clear scope.
-4. Delegate planning to `sistemigro-planner`. If running as the main agent,
+6. Delegate planning to `sistemigro-planner`. If running as the main agent,
    present the plan and unresolved decisions to the user. If running as a
    subagent, return the plan to the parent and ask it to obtain user approval.
    Do not start implementation until approval is confirmed.
-5. After approval, delegate the plan to `sistemigro-implementer`. It owns the
+7. After approval, delegate the plan to `sistemigro-implementer`. It owns the
    planned changes, required tests, and targeted checks.
-6. Delegate the code-quality pass to `sistemigro-reviewer` in both flows. It
+8. Dispatch `test-suite-runner` as soon as the implementer hands over, in
+   parallel with the review pass, so breakage surfaces while the reviewer is
+   still reading. That run covers the implementer's tree only, so treat it as an
+   early signal: the tester runs the suite again after the compression edits.
+9. Delegate the code-quality pass to `sistemigro-reviewer` in both flows. It
    reviews, then compresses the changed code with `ponytail`, applying only
    behavior-preserving fixes and reporting the rest. Then delegate verification
    to `sistemigro-tester` when the chosen flow is `plan-implement-review-test`,
    or when the user asks for testing later — always after the reviewer, so the
    tester verifies the compressed state. In `plan-implement-review`, report that
    no verification round ran and which checks are unverified.
-7. Route app-code findings to the implementer. When verification uncovers a new
-   test case, have `sistemigro-tester` delegate it to `test-author`,
-   then verify the added test. Stop after three fix rounds and report anything
-   unresolved.
+10. Route app-code findings to the implementer. When verification uncovers a new
+    test case, have `sistemigro-tester` delegate it to `test-author`,
+    then verify the added test. Stop after three fix rounds and report anything
+    unresolved.
 
 For design work, route discovery to `sistemigro-planner`, implementation
 consultation to `sistemigro-implementer`, and design verification to

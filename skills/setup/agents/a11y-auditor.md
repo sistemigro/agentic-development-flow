@@ -5,6 +5,8 @@ model: inherit
 effort: medium
 color: orange
 tools: Read, Grep, Glob, Bash, Skill
+maxTurns: 30
+disallowedTools: Write, Edit, NotebookEdit
 skills: accessibility-audit, accessibility-inspect, accessibility-scan
 ---
 

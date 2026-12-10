@@ -5,6 +5,8 @@ model: inherit
 effort: high
 color: red
 tools: Read, Grep, Glob, Bash, Write, Skill
+maxTurns: 40
+disallowedTools: Edit, NotebookEdit
 skills: security-audit, eu-ai-act-reviewer
 ---
 

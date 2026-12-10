@@ -41,11 +41,40 @@ suite run plus only the auditors the changed scope warrants
 to the implementer, capped at three rounds. Every role writes its own artifact
 under `.work/slug/` — `context.md`, `plan.md`, `impl-log.md`,
 `code-review-NN.md`, `review-NN.md` — so no role depends on another's context.
+The coordinator keeps `state.json` beside them, so an interrupted flow resumes
+from its stage and round instead of re-reading every artifact, and it runs the
+whole flow inside a git worktree, so your main tree stays clean through the fix
+rounds. It also starts the test suite when the implementer hands over, in
+parallel with the review, so breakage surfaces a round earlier.
 The reviewer is the only role that edits another's code, and only to compress it
 without changing behavior. Any role can also be selected directly for a focused
 task, without running the whole flow.
 
 ## 💿 Installation guide
+
+Two routes. The Claude Code plugin is one command and updates in place. The
+`skills` installer is the multi-host route below: it also sets up Codex and
+Cursor, writes the routing block into `CLAUDE.md` and `AGENTS.md`, installs the
+external skills this repository curates, and sets up Playwright.
+
+### Install as a Claude Code plugin
+
+```bash
+claude plugin marketplace add sistemigro/agentic-development-flow
+claude plugin install agentic-flow@sistemigro
+```
+
+The plugin ships this repository's role skills and all 15 agents. Plugin
+components are namespaced, so the entry point is `/agentic-flow:feature` and the
+roles appear as `agentic-flow:sistemigro-planner` and so on. Update it with
+`claude plugin update agentic-flow@sistemigro`.
+
+A plugin cannot write to `CLAUDE.md`, so the prompt-routing block is not part of
+this route; Claude Code still selects each agent from its description. Use the
+installer route as well when you want the routing block, the external skills,
+Codex and Cursor, or Playwright.
+
+### Install with the skills installer
 
 Run these steps from the **root of the application project** you want to set
 up. You need Node.js and npm for the `skills` installer. The Playwright setup
@@ -181,7 +210,7 @@ the coordinator may use it. Any profile used by another agent belongs in
 | `security-auditor` | security | `sistemigro-tester` for security-relevant changes; may also be dispatched by the coordinator | Traces trust boundaries and reports evidence-based security/privacy findings. Follows the security skill's safe mode; never fixes code. | `security-audit`, `eu-ai-act-reviewer` |
 | `test-author` | code-quality | `sistemigro-tester` after it finds a new, unplanned test case | Adds only tests for the case assigned by the tester. It does not change application code; the tester runs the new test and owns the verification verdict. | `test-author` |
 | `plan-researcher` | planning | `sistemigro-planner` | Receives one factual question, reads authoritative sources, and returns evidence and caveats. Planner may dispatch independent questions in parallel; the researcher makes no decisions and edits no files. | `planner` |
-| `test-suite-runner` | code-quality | `sistemigro-tester` | Runs the project's documented full checks on every requested verification round, reports commands and exact failures, and never fixes code. | `tester`, `webapp-testing` |
+| `test-suite-runner` | code-quality | the coordinator at implementer hand-off, then `sistemigro-tester` | Runs the project's documented full checks, reports commands and exact failures, and never fixes code. The hand-off run is an early signal in parallel with the review; the tester runs it again on the compressed diff. | `tester`, `webapp-testing` |
 | `ui-responsive-auditor` | design | `sistemigro-tester` when UI changes | Exercises affected routes at supported viewports using the shared browser session and reports responsive or interaction failures without edits. | `playwright-cli`, `webapp-testing` |
 | `a11y-auditor` | design | `sistemigro-tester` for changed user-facing UI | Combines the accessibility skills' automated and manual checks, then reports reproducible issues without edits. | `accessibility-audit`, `accessibility-inspect`, `accessibility-scan` |
 | `regression-hunter` | code-quality | `sistemigro-tester` for changed existing flows | Checks the plan's regression surface against prior behavior and reports reproduced regressions only. | `tester`, `webapp-testing`, `playwright-cli` |
@@ -237,3 +266,33 @@ does not depend on a skill being invoked first.
 | [`amanattar/caveman-claude-skill`](https://github.com/amanattar/caveman-claude-skill) | `caveman` | code-quality | Terse response style, the house default: same technical substance, ~75% fewer output tokens, with `lite`, `full` and `ultra` levels. The response-style rule installed in `CLAUDE.md` and `AGENTS.md` makes it the default and lists what stays in normal prose. |
 
 <!-- skills-table:end -->
+
+## ✅ Repository checks
+
+```bash
+node scripts/validate-skills.mjs      # every skills/<name>/SKILL.md against the spec
+node scripts/validate-plugin.mjs      # plugin manifests, and every bundled agent registered
+node scripts/sync-readme.mjs --check  # the external-skills table matches skills.txt
+claude plugin validate .              # authoritative schema check for the manifests
+```
+
+The first three run on every push and pull request. `claude plugin validate`
+reports one expected warning: the repository's own root `CLAUDE.md` is a
+development instruction file, and a plugin never loads one as context.
+
+## 🧪 Behavior evals
+
+`evals/` holds `claude plugin eval` cases that test what the flow actually does:
+that substantial work starts with the flow question, that a one-shot question is
+answered directly with no role agent, and that a plan-only request produces a
+plan with the required sections and no product code.
+
+```bash
+claude plugin eval .                      # the whole suite, with the no-plugin baseline
+claude plugin eval . --case routes-*      # one case
+claude plugin eval . --ablation none      # skip the baseline arm while iterating
+```
+
+Each run calls the model with your credentials and counts against your usage, so
+the suite never runs on a push. The **Plugin evals** workflow runs it on manual
+dispatch, with a cost ceiling and a score threshold.
