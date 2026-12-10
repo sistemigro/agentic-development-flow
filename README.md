@@ -76,6 +76,30 @@ routing to `CLAUDE.md` and `AGENTS.md`, and sets up Playwright. It preserves
 existing instructions in those files and refreshes only its marked section. It
 continues through the skill sources if one fails, then reports setup errors.
 
+### Install once for every project instead
+
+Pass `--global` to install at user scope, so every project gets the flow
+without a per-project setup run:
+
+```bash
+bash .agents/skills/setup/scripts/install-all.sh --global
+```
+
+| | Project scope (default) | Global scope (`--global`) |
+| --- | --- | --- |
+| Skills | `./.claude/skills/`, `./.agents/skills/` | `~/.claude/skills/`, `~/.agents/skills/` |
+| Agents | `./.claude/agents/`, `./.cursor/agents/`, `./.codex/agents/` | `~/.claude/agents/`, `~/.cursor/agents/`, `~/.codex/agents/` |
+| Routing | `./CLAUDE.md`, `./AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` |
+| Playwright | set up | skipped; run per project |
+
+The global routing targets are each host's own user-level instructions file. A
+repo-root `CLAUDE.md` or `AGENTS.md` is only read inside a project, so the
+global install writes `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` instead.
+
+Project scope takes precedence over global scope in every host, so a project
+can still override a globally installed skill or agent with its own copy under
+the same name.
+
 ### 3. Configure any required MCP connections
 
 The MCP connections below are separate from the one-command skill and agent
