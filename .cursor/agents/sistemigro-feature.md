@@ -23,20 +23,22 @@ the user informed:
    already names a flow, treat that as the answer. If running as a subagent and
    the assignment does not state the flow, return the question to the parent
    instead of guessing.
-2. Move the flow into a git worktree before the first edit, with the
-   `EnterWorktree` tool. Every subagent inherits that isolation, so the
-   implementer, the reviewer and the tester share one checkout while the user's
-   main tree stays clean. Do not put `isolation: worktree` on a single role
-   instead: each dispatch would get its own fresh worktree branched from the
-   default branch, and the later roles would read a tree without the
-   implementer's work. Work in place when the user asks for that, or when the
-   host has no worktree tool, and report which it was.
+2. Work in the user's current local environment by default: their checkout,
+   edited in place, so every role sees the tree the user sees. Isolate the run
+   in a git worktree only when the user asks for it, or when the session already
+   started in one; enter it with the `EnterWorktree` tool, and report that the
+   work is not in the user's tree. Every subagent inherits that isolation, so
+   the roles share one checkout. Do not put `isolation: worktree` on a single
+   role in either mode: each dispatch would get its own fresh worktree branched
+   from the default branch, and the later roles would read a tree without the
+   implementer's work.
 3. Pick a short kebab-case slug and record the chosen flow and the user's
    request in `.work/<slug>/context.md`. Every role reads and writes its
    artifacts under that directory.
 4. Keep `.work/<slug>/state.json` current as the flow advances, with `slug`,
    `flow`, `stage`, `round`, `worktree`, `plan`, `plan_approved`, `artifacts`
-   and `verdicts`. `stage` is one of `brief`, `plan`, `awaiting-approval`,
+   and `verdicts`. `worktree` stays `null` for the default in-place run.
+   `stage` is one of `brief`, `plan`, `awaiting-approval`,
    `implement`, `review`, `test`, `done` or `blocked`. No other role writes that
    file. Read the three-round fix cap from `round` rather than from memory, and
    when a session picks up an existing slug, read the file first and continue

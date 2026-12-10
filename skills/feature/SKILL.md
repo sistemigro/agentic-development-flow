@@ -32,23 +32,27 @@ the user already named a flow in the request, treat that as the answer instead
 of asking again. Never choose on the user's behalf, and do not switch flows
 later unless the user asks.
 
-## 2. Isolate the work
+## 2. Decide where the work happens
 
-Before the first edit, move the whole flow into a git worktree. Every role then
-edits an isolated checkout, and the user's main tree stays clean through the fix
-rounds. Enter it from the main session with the `EnterWorktree` tool, or start
-the session with `claude --worktree <slug>`. Every subagent the orchestrator
-spawns inherits that isolation, so the implementer, the reviewer and the tester
-share one checkout and each round sees the round before it.
+Work in the user's current local environment by default: their checkout, edited
+in place, so every role sees the tree the user sees and the result is there when
+the flow ends.
 
-Do not put `isolation: worktree` on a single role instead. Each dispatch would
-get its own fresh worktree branched from the default branch, so the reviewer and
-the tester would read a tree without the implementer's work.
+Isolate the run in a git worktree only when the user asks for it, or when the
+session already started in one. Enter it from the main session with the
+`EnterWorktree` tool, or start the session with `claude --worktree <slug>`. Every
+subagent the orchestrator spawns inherits that isolation, so the implementer, the
+reviewer and the tester share one checkout and each round sees the round before
+it. Say in the final report that the work is in a worktree and not in the user's
+tree.
 
-Two project files make the isolation usable: `.claude/worktrees/` in
+Do not put `isolation: worktree` on a single role, in either mode. Each dispatch
+would get its own fresh worktree branched from the default branch, so the
+reviewer and the tester would read a tree without the implementer's work.
+
+Two project files make an isolated run usable: `.claude/worktrees/` in
 `.gitignore`, and a `.worktreeinclude` naming the gitignored files a run needs,
-such as `.env`. Work in place when the user asks for that, or when the host has
-no worktree tool, and say which it was in the final report.
+such as `.env`.
 
 ## 3. Capture the brief
 
@@ -66,7 +70,7 @@ advances. It is the orchestrator's own record, so no other role writes it:
   "flow": "plan-implement-review-test",
   "stage": "review",
   "round": 1,
-  "worktree": ".claude/worktrees/saved-searches",
+  "worktree": null,
   "plan": ".work/saved-searches/plan.md",
   "plan_approved": true,
   "artifacts": [".work/saved-searches/impl-log.md", ".work/saved-searches/code-review-01.md"],
@@ -75,7 +79,9 @@ advances. It is the orchestrator's own record, so no other role writes it:
 ```
 
 `stage` is one of `brief`, `plan`, `awaiting-approval`, `implement`, `review`,
-`test`, `done` or `blocked`. `round` counts fix rounds, and the cap of three
+`test`, `done` or `blocked`. `worktree` stays `null` for the default in-place
+run and names the worktree when the user asked for one. `round` counts fix
+rounds, and the cap of three
 rounds is read from it rather than from memory. When a session picks up an
 existing slug, read this file first and continue from `stage` instead of
 re-reading every artifact.

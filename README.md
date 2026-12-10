@@ -42,10 +42,10 @@ to the implementer, capped at three rounds. Every role writes its own artifact
 under `.work/slug/` — `context.md`, `plan.md`, `impl-log.md`,
 `code-review-NN.md`, `review-NN.md` — so no role depends on another's context.
 The coordinator keeps `state.json` beside them, so an interrupted flow resumes
-from its stage and round instead of re-reading every artifact, and it runs the
-whole flow inside a git worktree, so your main tree stays clean through the fix
-rounds. It also starts the test suite when the implementer hands over, in
-parallel with the review, so breakage surfaces a round earlier.
+from its stage and round instead of re-reading every artifact. The flow runs in
+your own checkout and edits it in place unless you ask for a git worktree, and
+it starts the test suite when the implementer hands over, in parallel with the
+review, so breakage surfaces a round earlier.
 The reviewer is the only role that edits another's code, and only to compress it
 without changing behavior. Any role can also be selected directly for a focused
 task, without running the whole flow.
