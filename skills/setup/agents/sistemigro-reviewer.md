@@ -5,6 +5,7 @@ model: inherit
 effort: high
 color: cyan
 tools: Read, Write, Edit, Grep, Glob, Bash, Skill
+memory: project
 skills: reviewer, ponytail, supabase-conventions
 ---
 

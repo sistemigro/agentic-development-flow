@@ -5,6 +5,8 @@ model: inherit
 effort: high
 color: yellow
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Skill
+maxTurns: 30
+disallowedTools: Write, Edit, NotebookEdit
 skills: keyword-research
 ---
 

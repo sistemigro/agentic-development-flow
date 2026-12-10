@@ -5,6 +5,7 @@ model: inherit
 effort: medium
 color: teal
 tools: Read, Write, Edit, Grep, Glob, Bash, Skill
+maxTurns: 30
 skills: test-author
 ---
 

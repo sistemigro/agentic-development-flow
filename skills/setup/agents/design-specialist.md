@@ -5,6 +5,7 @@ model: inherit
 effort: medium
 color: pink
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, Skill
+maxTurns: 30
 skills: frontend-design, apple-hig, design-anti-patterns, ui-ux-pro-max, design-audit, ui-typography
 ---
 
