@@ -9,7 +9,10 @@ Read the approved plan, implementation log, the reviewer's report and the full
 diff. The diff includes the reviewer's compression edits, which are claimed to be
 behavior-preserving — verify that claim rather than assuming it. Run the
 project's relevant verification checks, including its normal full suite when
-available. Check that
+available. The orchestrator starts that suite at implementer hand-off, in
+parallel with the review; treat its result as an early signal and run the suite
+again once the reviewer's compression edits have landed, because the first run
+predates them. Check that
 each planned test exists and asserts the planned behavior. Reproduce findings
 before reporting them.
 

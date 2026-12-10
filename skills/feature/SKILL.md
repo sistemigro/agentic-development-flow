@@ -32,14 +32,55 @@ the user already named a flow in the request, treat that as the answer instead
 of asking again. Never choose on the user's behalf, and do not switch flows
 later unless the user asks.
 
-## 2. Capture the brief
+## 2. Isolate the work
+
+Before the first edit, move the whole flow into a git worktree. Every role then
+edits an isolated checkout, and the user's main tree stays clean through the fix
+rounds. Enter it from the main session with the `EnterWorktree` tool, or start
+the session with `claude --worktree <slug>`. Every subagent the orchestrator
+spawns inherits that isolation, so the implementer, the reviewer and the tester
+share one checkout and each round sees the round before it.
+
+Do not put `isolation: worktree` on a single role instead. Each dispatch would
+get its own fresh worktree branched from the default branch, so the reviewer and
+the tester would read a tree without the implementer's work.
+
+Two project files make the isolation usable: `.claude/worktrees/` in
+`.gitignore`, and a `.worktreeinclude` naming the gitignored files a run needs,
+such as `.env`. Work in place when the user asks for that, or when the host has
+no worktree tool, and say which it was in the final report.
+
+## 3. Capture the brief
 
 Choose a short kebab-case feature slug and create `.work/<slug>/context.md` with
 the chosen flow on the first line and the user's request verbatim below it.
 Every role reads and writes its artifacts under that directory. Read the
 relevant project instructions and code before deciding which questions matter.
 
-## 3. Settle decisions
+Create `.work/<slug>/state.json` beside it and keep it current as the flow
+advances. It is the orchestrator's own record, so no other role writes it:
+
+```json
+{
+  "slug": "saved-searches",
+  "flow": "plan-implement-review-test",
+  "stage": "review",
+  "round": 1,
+  "worktree": ".claude/worktrees/saved-searches",
+  "plan": ".work/saved-searches/plan.md",
+  "plan_approved": true,
+  "artifacts": [".work/saved-searches/impl-log.md", ".work/saved-searches/code-review-01.md"],
+  "verdicts": { "review": "pass", "test": null }
+}
+```
+
+`stage` is one of `brief`, `plan`, `awaiting-approval`, `implement`, `review`,
+`test`, `done` or `blocked`. `round` counts fix rounds, and the cap of three
+rounds is read from it rather than from memory. When a session picks up an
+existing slug, read this file first and continue from `stage` instead of
+re-reading every artifact.
+
+## 4. Settle decisions
 
 For a substantial or ambiguous request, invoke `grill-me` in the current
 conversation before planning. Ask questions in rounds, grouped by dependency, and
@@ -47,7 +88,7 @@ continue until the remaining decisions are settled or explicitly recorded as
 unresolved. Do not grill a contained change whose scope is already clear. Add
 settled decisions to `context.md`.
 
-## 4. Plan and get approval
+## 5. Plan and get approval
 
 Have a planner load the `planner` skill and write `.work/<slug>/plan.md`. It
 researches the project, but does not write product code or tests. The plan must
@@ -63,7 +104,7 @@ contain:
 Show the plan and unresolved questions to the user. Do not implement until the
 user approves it. Revise the plan if they steer it.
 
-## 5. Implement from the approved plan
+## 6. Implement from the approved plan
 
 Dispatch an implementer with the approved plan and project instructions. The
 implementer must load and follow the `implementer` skill, which in turn requires
@@ -73,7 +114,14 @@ checks needed for its changes. It does not redesign the plan, add scope, or run
 the full verification pass. If the plan is contradictory or impossible, stop
 and report the blockage instead of guessing.
 
-## 6. Review and compress, then test when the flow includes it
+## 7. Review and compress, then test when the flow includes it
+
+Start the project's automated suite the moment the implementer hands over, in
+parallel with the review pass: dispatch `test-suite-runner` with the checks the
+project documents. Breakage then surfaces while the reviewer is still reading
+instead of one round later. That early run covers the implementer's tree only,
+so it is a signal, not the verdict: the tester re-runs the suite after the
+reviewer's compression edits land.
 
 Both flows continue with an independent code-quality pass: dispatch a reviewer
 that follows the `reviewer` skill. It reviews, then compresses the changed code
@@ -91,7 +139,8 @@ verifies the final state including the compression edits. The tester follows the
 `tester` skill, runs the project's relevant full checks, and does not fix code.
 In `plan-implement-review`, say plainly in the final report that no verification
 round ran and which checks are therefore unverified — the reviewer's own checks
-cover its edits, not the feature.
+cover its edits, not the feature, and the early suite run predates the
+compression edits.
 
 Route planned code findings to the implementer. For newly discovered test cases,
 have the tester delegate test-only work to `test-author`; the tester owns the
@@ -112,5 +161,6 @@ specialist does not replace the implementer or the user's approval gate.
   role wrote: it is behavior-preserving, excludes tests, and is re-checked by
   the tester in the test flow.
 - Do not silently treat skipped checks as passes.
-- Keep the implementation log and review reports under `.work/<slug>/`.
+- Keep the implementation log and review reports under `.work/<slug>/`, and keep
+  `state.json` current so an interrupted flow resumes without guesswork.
 - Report anything noticed but left outside the plan.
