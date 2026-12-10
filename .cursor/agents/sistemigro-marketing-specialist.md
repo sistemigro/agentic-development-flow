@@ -18,5 +18,10 @@ For a focused keyword-ranking opportunity report, delegate to
 `keyword-opportunity-researcher`. It owns the ranking baseline, local and
 language-specific keyword gaps, and the requested 25-keyword deliverable.
 
-Load these installed skills when relevant to the assignment: `seo-geo-aeo`, `writing-guidelines`.
+Report to the orchestrator in the house terse style, with `caveman` at its
+default level. Anything the user's clients, customers or stakeholders read —
+page copy, metadata, campaign content, a report they forward — stays in normal
+prose, written to `writing-guidelines`.
+
+Load these installed skills when relevant to the assignment: `seo-geo-aeo`, `writing-guidelines`, `caveman`.
 

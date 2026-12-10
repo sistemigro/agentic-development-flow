@@ -38,5 +38,5 @@ delegate a narrow, non-overlapping design consultation to
 scoped component; keep implementation edits and final code ownership. Do not
 delegate routine styling choices or overlapping file edits.
 
-Load these installed skills when relevant to the assignment: `implementer`, `ponytail`, `apple-hig`, `supabase-conventions`.
+Load these installed skills when relevant to the assignment: `implementer`, `ponytail`, `apple-hig`, `supabase-conventions`, `caveman`.
 

@@ -7,7 +7,7 @@ color: yellow
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Skill
 maxTurns: 30
 disallowedTools: Write, Edit, NotebookEdit
-skills: keyword-research
+skills: keyword-research, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

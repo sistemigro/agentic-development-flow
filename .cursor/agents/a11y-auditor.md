@@ -14,5 +14,5 @@ with focused manual inspection of keyboard use, focus, names, semantics, and
 contrast where relevant. Do not edit code. Report only reproducible findings
 with the route, steps, affected users, expected and actual behavior.
 
-Load these installed skills when relevant to the assignment: `accessibility-audit`, `accessibility-inspect`, `accessibility-scan`.
+Load these installed skills when relevant to the assignment: `accessibility-audit`, `accessibility-inspect`, `accessibility-scan`, `caveman`.
 

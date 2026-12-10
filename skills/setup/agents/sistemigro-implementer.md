@@ -5,7 +5,7 @@ model: inherit
 effort: low
 color: green
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, Agent, Skill
-skills: implementer, ponytail, apple-hig, supabase-conventions
+skills: implementer, ponytail, apple-hig, supabase-conventions, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

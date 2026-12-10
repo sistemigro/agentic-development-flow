@@ -28,5 +28,5 @@ When the user selects this agent directly for design work, work only within the
 approved brief, follow project code conventions, and do not impose a generic
 visual style or invent a brand direction the user has not settled.
 
-Load these installed skills when relevant to the assignment: `frontend-design`, `apple-hig`, `design-anti-patterns`, `ui-ux-pro-max`, `design-audit`, `ui-typography`.
+Load these installed skills when relevant to the assignment: `frontend-design`, `apple-hig`, `design-anti-patterns`, `ui-ux-pro-max`, `design-audit`, `ui-typography`, `caveman`.
 

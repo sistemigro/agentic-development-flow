@@ -6,7 +6,7 @@ effort: medium
 color: teal
 tools: Read, Write, Edit, Grep, Glob, Bash, Skill
 maxTurns: 30
-skills: test-author
+skills: test-author, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

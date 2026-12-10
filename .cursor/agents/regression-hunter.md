@@ -15,5 +15,5 @@ Report each regression with the former behavior, current result, exact
 reproduction, and affected path or contract. If none is found, state the flows
 checked and evidence used.
 
-Load these installed skills when relevant to the assignment: `tester`, `webapp-testing`, `playwright-cli`.
+Load these installed skills when relevant to the assignment: `tester`, `webapp-testing`, `playwright-cli`, `caveman`.
 

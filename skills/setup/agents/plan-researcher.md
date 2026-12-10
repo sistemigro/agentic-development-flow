@@ -7,7 +7,7 @@ color: cyan
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
 maxTurns: 20
 disallowedTools: Write, Edit, NotebookEdit
-skills: planner
+skills: planner, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

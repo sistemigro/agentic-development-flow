@@ -7,7 +7,7 @@ color: orange
 tools: Read, Grep, Glob, Bash, Skill
 maxTurns: 30
 disallowedTools: Write, Edit, NotebookEdit
-skills: accessibility-audit, accessibility-inspect, accessibility-scan
+skills: accessibility-audit, accessibility-inspect, accessibility-scan, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

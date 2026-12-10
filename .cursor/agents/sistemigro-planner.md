@@ -29,5 +29,5 @@ exact files and observable completion conditions, required tests, regression
 surface, security/privacy notes, and unresolved questions. Keep it concise and
 specific enough that the implementer does not need to design the solution.
 
-Load these installed skills when relevant to the assignment: `planner`.
+Load these installed skills when relevant to the assignment: `planner`, `caveman`.
 

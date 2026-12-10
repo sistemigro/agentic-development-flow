@@ -33,5 +33,5 @@ and owner. Planned behavior or missing planned tests go to the implementer; a ne
 case discovered during verification goes to a test author. List every skipped
 check with its reason. PASS requires no blocker or major finding.
 
-Load these installed skills when relevant to the assignment: `tester`.
+Load these installed skills when relevant to the assignment: `tester`, `caveman`.
 

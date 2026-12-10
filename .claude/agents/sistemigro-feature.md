@@ -5,7 +5,7 @@ model: inherit
 effort: medium
 color: purple
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, WebSearch, Agent, Skill
-skills: feature, grill-me
+skills: feature, grill-me, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

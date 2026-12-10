@@ -5,7 +5,7 @@ model: inherit
 effort: medium
 color: purple
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write, Edit, Agent, Skill
-skills: planner
+skills: planner, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

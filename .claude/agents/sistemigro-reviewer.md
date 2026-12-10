@@ -6,7 +6,7 @@ effort: high
 color: cyan
 tools: Read, Write, Edit, Grep, Glob, Bash, Skill
 memory: project
-skills: reviewer, ponytail, supabase-conventions
+skills: reviewer, ponytail, supabase-conventions, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

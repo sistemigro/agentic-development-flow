@@ -16,5 +16,5 @@ application defect, leave it failing and report it to the orchestrator.
 Run only tests you wrote or changed. Map each finding to its test in
 `.work/<slug>/impl-log.md`. The tester owns the next verification verdict.
 
-Load these installed skills when relevant to the assignment: `test-author`.
+Load these installed skills when relevant to the assignment: `test-author`, `caveman`.
 

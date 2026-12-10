@@ -80,5 +80,5 @@ missing; do not mix unverified candidates into the verified set of 25. Mark
 volume or difficulty unavailable when the provider has no data. Recommend a
 new or existing page as a suggestion, not as a guaranteed ranking outcome.
 
-Load these installed skills when relevant to the assignment: `keyword-research`.
+Load these installed skills when relevant to the assignment: `keyword-research`, `caveman`.
 

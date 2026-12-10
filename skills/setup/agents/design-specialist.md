@@ -6,7 +6,7 @@ effort: medium
 color: pink
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, Skill
 maxTurns: 30
-skills: frontend-design, apple-hig, design-anti-patterns, ui-ux-pro-max, design-audit, ui-typography
+skills: frontend-design, apple-hig, design-anti-patterns, ui-ux-pro-max, design-audit, ui-typography, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

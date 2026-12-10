@@ -7,7 +7,7 @@ color: red
 tools: Read, Grep, Glob, Bash, Write, Skill
 maxTurns: 40
 disallowedTools: Edit, NotebookEdit
-skills: security-audit, eu-ai-act-reviewer
+skills: security-audit, eu-ai-act-reviewer, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

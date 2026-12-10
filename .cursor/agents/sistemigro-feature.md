@@ -80,5 +80,5 @@ or its flow question. Work directly or delegate to the single relevant
 specialist. Preserve the user's approval gates and never report skipped
 verification as a pass.
 
-Load these installed skills when relevant to the assignment: `feature`, `grill-me`.
+Load these installed skills when relevant to the assignment: `feature`, `grill-me`, `caveman`.
 

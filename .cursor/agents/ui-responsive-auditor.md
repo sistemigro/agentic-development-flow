@@ -14,5 +14,5 @@ overflow, clipped or unreachable controls, broken layout hierarchy and unusable
 interactions. Do not edit code. Report reproducible findings with viewport,
 route, steps, expected and actual behavior; report what you checked when clear.
 
-Load these installed skills when relevant to the assignment: `playwright-cli`, `webapp-testing`.
+Load these installed skills when relevant to the assignment: `playwright-cli`, `webapp-testing`, `caveman`.
 

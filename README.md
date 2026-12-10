@@ -245,6 +245,32 @@ does not depend on a skill being invoked first.
 | `keyword-research` | Finds and prioritizes search terms using live keyword and Google SERP evidence. | Uses OpenSEO MCP for localized ranking, search volume, difficulty, and intent data. |
 | `caveman` | Terse response style with `lite`, `full` and `ultra` levels. The house default; see [Response style](#-response-style). | None. |
 
+## 🗣️ Response style
+
+Every reply defaults to ASD-STE100 simplified technical English compressed to
+`caveman`'s `full` level: same technical substance, roughly 75% fewer output
+tokens. One idea per sentence, active voice, the same term for the same thing,
+and no articles, filler, hedging or volunteered extras. Code, exact error text
+and identifiers stay verbatim.
+
+The rule reaches an agent by two independent paths, so neither install route
+loses it:
+
+- **Routing block.** Setup writes it into `CLAUDE.md` and `AGENTS.md`, which
+  every host loads into the main session and into each subagent.
+- **Agent frontmatter.** Every agent preloads the `caveman` skill, so the
+  compression rules are in context even where no instructions file is loaded —
+  the Claude Code plugin route, for instance, since a plugin cannot write to
+  `CLAUDE.md`.
+
+Normal prose stays normal prose: anything the user's clients, customers or
+stakeholders read, commit messages and pull request descriptions, security,
+privacy and data-loss warnings, confirmations of irreversible actions, and
+multi-step instructions where clipped wording risks a misread. The marketing
+specialist's deliverables fall under the first of those.
+
+Change level with `/caveman lite|full|ultra`, or ask for it to stop.
+
 ## 🌐 External skills
 
 <!-- skills-table:start -->

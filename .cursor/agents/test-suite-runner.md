@@ -15,5 +15,5 @@ or fix failures. Report the command and actual result for each check, plus the
 first useful assertion or stack frame for failures. Do not call a skipped check
 a pass.
 
-Load these installed skills when relevant to the assignment: `tester`, `webapp-testing`.
+Load these installed skills when relevant to the assignment: `tester`, `webapp-testing`, `caveman`.
 

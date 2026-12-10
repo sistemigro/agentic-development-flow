@@ -6,7 +6,7 @@ effort: high
 color: orange
 tools: Read, Grep, Glob, Bash, Write, Agent, Skill
 disallowedTools: Edit, NotebookEdit
-skills: tester
+skills: tester, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

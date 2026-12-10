@@ -5,7 +5,7 @@ model: inherit
 effort: medium
 color: yellow
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write, Edit, Agent, Skill
-skills: seo-geo-aeo, writing-guidelines
+skills: seo-geo-aeo, writing-guidelines, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->
@@ -21,3 +21,8 @@ recommendations tied to observed evidence and the approved scope.
 For a focused keyword-ranking opportunity report, delegate to
 `keyword-opportunity-researcher`. It owns the ranking baseline, local and
 language-specific keyword gaps, and the requested 25-keyword deliverable.
+
+Report to the orchestrator in the house terse style, with `caveman` at its
+default level. Anything the user's clients, customers or stakeholders read —
+page copy, metadata, campaign content, a report they forward — stays in normal
+prose, written to `writing-guidelines`.

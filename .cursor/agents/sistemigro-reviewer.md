@@ -47,5 +47,5 @@ section (severity, location, consequence, suggested direction, owner). PASS
 requires no blocker or major finding and covers quality only — it never replaces
 the tester's verification.
 
-Load these installed skills when relevant to the assignment: `reviewer`, `ponytail`, `supabase-conventions`.
+Load these installed skills when relevant to the assignment: `reviewer`, `ponytail`, `supabase-conventions`, `caveman`.
 

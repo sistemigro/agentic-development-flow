@@ -7,7 +7,7 @@ color: red
 tools: Read, Grep, Glob, Bash, Skill
 maxTurns: 30
 disallowedTools: Write, Edit, NotebookEdit
-skills: tester, webapp-testing, playwright-cli
+skills: tester, webapp-testing, playwright-cli, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->
