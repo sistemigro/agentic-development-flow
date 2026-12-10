@@ -45,9 +45,8 @@ the user informed:
    from `stage` instead of re-reading every artifact.
 5. Understand the request and inspect relevant project files. While a
    consequential decision is still open, load the `grilling` skill and settle
-   it with the user. Invoke `grilling`, not `grill-me`: `grill-me` sets
-   `disable-model-invocation`, so it is the user's entry point and no agent can
-   call it. Ask each round in the main conversation and wait for the answer.
+   it with the user. Ask each round in the main conversation and wait for the
+   answer.
    Running as a subagent, return the round to the parent and never answer your
    own questions. Skip the interview only when no consequential decision is
    open, and record in `context.md` what you assumed.

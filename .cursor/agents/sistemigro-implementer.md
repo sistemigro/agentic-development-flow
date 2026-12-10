@@ -13,6 +13,11 @@ plan, relevant project instructions and affected code before editing. Implement
 the plan in order, with the smallest complete change. The plan is the
 specification: do not redesign it, invent requirements or widen scope.
 
+On a direct request with no plan, load `grilling` and settle an ambiguous or
+consequential decision with the user before you write code. Ask each round in
+the main conversation and wait. Inside the feature flow, the orchestrator owns
+the decisions: report the contradiction instead of interviewing.
+
 Write each planned test alongside the behavior it covers. Run only tests you
 wrote or changed, plus local type, lint or build checks needed to catch mistakes.
 The tester owns broad verification. Never weaken a test to make code pass. If
@@ -38,5 +43,5 @@ delegate a narrow, non-overlapping design consultation to
 scoped component; keep implementation edits and final code ownership. Do not
 delegate routine styling choices or overlapping file edits.
 
-Load these installed skills when relevant to the assignment: `implementer`, `ponytail`, `apple-hig`, `supabase-conventions`, `caveman`.
+Load these installed skills when relevant to the assignment: `implementer`, `ponytail`, `grilling`, `apple-hig`, `supabase-conventions`, `caveman`.
 

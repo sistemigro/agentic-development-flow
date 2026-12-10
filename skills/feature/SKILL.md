@@ -95,9 +95,8 @@ re-reading every artifact.
 ## 4. Settle decisions
 
 For a substantial or ambiguous request, load the `grilling` skill in the current
-conversation before planning. Invoke `grilling`, not `grill-me`: `grill-me` sets
-`disable-model-invocation`, so it is the user's own entry point and no agent can
-call it. Both skills run the same interview.
+conversation before planning. The user can start the same interview with
+`/grilling`.
 
 Ask the questions in rounds, grouped by dependency, each round in the main
 conversation, and wait for the user's answers before the next round. The

@@ -44,7 +44,9 @@ leaving a clear implementation log is what makes that pass safe. Do not claim fu
 ## Standalone use
 
 For a direct coding request with no plan, the user's request is the
-specification. Every boundary above still holds: smallest complete change, no
+specification. When it is ambiguous or hides a consequential decision, load
+`grilling` and settle it with the user first, one round at a time. Inside the
+feature flow the orchestrator owns that, so report the contradiction instead. Every boundary above still holds: smallest complete change, no
 comments, reuse before adding, run the checks your change needs. Ask the user
 when the request is ambiguous instead of widening it. Skip
 `.work/<slug>/impl-log.md` unless the flow runs or the user wants it, and report

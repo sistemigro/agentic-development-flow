@@ -45,10 +45,9 @@ The coordinator keeps `state.json` beside them, so an interrupted flow resumes
 from its stage and round instead of re-reading every artifact. The flow runs in
 your own checkout and edits it in place unless you ask for a git worktree, and
 it starts the test suite when the implementer hands over, in parallel with the
-review, so breakage surfaces a round earlier.
-The reviewer is the only role that edits another's code, and only to compress it
-without changing behavior. Any role can also be selected directly for a focused
-task, without running the whole flow.
+review, so breakage surfaces a round earlier. The reviewer is the only role that
+edits another's code, and only to compress it without changing behavior. Any role
+can also be selected directly for a focused task, without running the whole flow.
 
 ## 💿 Installation guide
 
@@ -257,8 +256,7 @@ does not depend on a skill being invoked first.
 | `nextjs-ssr` | Guides server-rendered, crawlable Next.js pages. | `playwright-cli` for interactive browser checks. |
 | `supabase-conventions` | House process for Supabase projects: environment separation, migrations as the only schema path, key and env-var discipline, the RLS performance playbook, CI/CD and backup rituals, and the implementer and reviewer checklists. Loaded only when the project actually uses Supabase. | `supabase` and `supabase-postgres-best-practices` upstream, for platform and SQL-level rules. |
 | `setup` | Installs the configured skills and shared agents into the project. | None. It runs installer scripts; `install-playwright.sh` installs the separate `playwright-cli` skill. |
-| `grill-me` | Your own entry point for the interview, as `/grill-me`. It sets `disable-model-invocation`, so no agent can call it. | `grilling`, which carries the method. |
-| `grilling` | The round-based interview the flow uses to settle decisions before planning. Agents invoke this one. | None. |
+| `grilling` | The round-based interview, run before planning and by the implementer on an ambiguous direct request. You can start it yourself with `/grilling`. | None. |
 | `ponytail` | Guides the implementer toward the smallest complete solution, and the reviewer's compression pass, while preserving safety and tests. | No separate skill dependency; its review/audit commands are part of Ponytail. |
 | `keyword-research` | Finds and prioritizes search terms using live keyword and Google SERP evidence. | Uses OpenSEO MCP for localized ranking, search volume, difficulty, and intent data. |
 | `caveman` | Terse response style with `lite`, `full` and `ultra` levels. The house default; see [Response style](#-response-style). | None. |
@@ -305,7 +303,7 @@ Change level with `/caveman lite|full|ultra`, or ask for it to stop.
 | [`SNLabat/SEO-GEO-AEO-Skill`](https://github.com/SNLabat/SEO-GEO-AEO-Skill) | all | marketing | SEO, GEO and AEO audits of client sites: search rankings, schema markup, and visibility in AI answer engines. |
 | [`every-app/open-seo`](https://github.com/every-app/open-seo) | `keyword-research` | marketing | Live keyword opportunities, localized Google SERPs, ranking positions and search-demand metrics through OpenSEO MCP. |
 | [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) | `ponytail` | code-quality | Used by the implementer for minimal, complete implementations, and by the reviewer for the compression pass that applies behavior-preserving quality fixes after implementation. |
-| [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grill-me`, `grilling` | planning | `grill-me` interviews the user and calls `grilling` for the shared interview method. |
+| [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grilling` | planning | The round-based interview the flow runs before planning, and the implementer runs on an ambiguous direct request. Invocable by an agent and by `/grilling`. |
 | [`supabase/agent-skills`](https://github.com/supabase/agent-skills) | `supabase`, `supabase-postgres-best-practices` | code-quality, security | Official, maintained Supabase skills: `supabase` for platform, client, auth, CLI, MCP and debugging behavior, and `supabase-postgres-best-practices` for the Postgres rule set (query performance, indexes, schema, locking, connections, RLS authoring). Our `supabase-conventions` skill sits on top with the house process and defers to these on their layers. |
 | [`amanattar/caveman-claude-skill`](https://github.com/amanattar/caveman-claude-skill) | `caveman` | code-quality | Terse response style, the house default: same technical substance, ~75% fewer output tokens, with `lite`, `full` and `ultra` levels. The response-style rule installed in `CLAUDE.md` and `AGENTS.md` makes it the default and lists what stays in normal prose. |
 

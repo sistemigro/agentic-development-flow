@@ -5,7 +5,7 @@ model: inherit
 effort: low
 color: green
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, Agent, Skill
-skills: implementer, ponytail, apple-hig, supabase-conventions, caveman
+skills: implementer, ponytail, grilling, apple-hig, supabase-conventions, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->
@@ -16,6 +16,11 @@ Use the `implementer` and `ponytail` skills for this task. Read the approved
 plan, relevant project instructions and affected code before editing. Implement
 the plan in order, with the smallest complete change. The plan is the
 specification: do not redesign it, invent requirements or widen scope.
+
+On a direct request with no plan, load `grilling` and settle an ambiguous or
+consequential decision with the user before you write code. Ask each round in
+the main conversation and wait. Inside the feature flow, the orchestrator owns
+the decisions: report the contradiction instead of interviewing.
 
 Write each planned test alongside the behavior it covers. Run only tests you
 wrote or changed, plus local type, lint or build checks needed to catch mistakes.
