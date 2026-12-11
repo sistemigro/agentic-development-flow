@@ -304,11 +304,11 @@ the coordinator may use it. Any profile used by another agent belongs in
 | `design-specialist` | design | `sistemigro-planner`, `sistemigro-implementer`, and `sistemigro-tester` | For the planner, reports evidence-backed design constraints; for the implementer, gives scoped recommendations without editing its files; for the tester, reports read-only design findings. | `frontend-design`, `apple-hig`, `design-anti-patterns`, `ui-ux-pro-max`, `design-audit`, `ui-typography` |
 | `security-auditor` | security | `sistemigro-tester` for security-relevant changes; may also be dispatched by the coordinator | Traces trust boundaries and reports evidence-based security/privacy findings. Follows the security skill's safe mode; never fixes code. | `security-audit`, `eu-ai-act-reviewer` |
 | `test-author` | code-quality | `sistemigro-tester` after it finds a new, unplanned test case | Adds only tests for the case assigned by the tester. It does not change application code; the tester runs the new test and owns the verification verdict. | `test-author` |
-| `plan-researcher` | planning | `sistemigro-planner` | Receives one factual question, reads authoritative sources, and returns evidence and caveats. Planner may dispatch independent questions in parallel; the researcher makes no decisions and edits no files. | `planner` |
-| `test-suite-runner` | code-quality | the coordinator at implementer hand-off, then `sistemigro-tester` | Runs the project's documented full checks, reports commands and exact failures, and never fixes code. The hand-off run is an early signal in parallel with the review; the tester runs it again on the compressed diff. | `tester`, `webapp-testing` |
+| `plan-researcher` | planning | `sistemigro-planner` | Receives one factual question, reads authoritative sources, and returns evidence and caveats. Planner may dispatch independent questions in parallel; the researcher makes no decisions and edits no files. | `caveman` |
+| `test-suite-runner` | code-quality | the coordinator at implementer hand-off, then `sistemigro-tester` | Runs the project's documented full checks, reports commands and exact failures, and never fixes code. The hand-off run is an early signal in parallel with the review; the tester runs it again on the compressed diff. | `webapp-testing` |
 | `ui-responsive-auditor` | design | `sistemigro-tester` when UI changes | Exercises affected routes at supported viewports using the shared browser session and reports responsive or interaction failures without edits. | `playwright-cli`, `webapp-testing` |
 | `a11y-auditor` | design | `sistemigro-tester` for changed user-facing UI | Combines the accessibility skills' automated and manual checks, then reports reproducible issues without edits. | `accessibility-audit`, `accessibility-inspect`, `accessibility-scan` |
-| `regression-hunter` | code-quality | `sistemigro-tester` for changed existing flows | Checks the plan's regression surface against prior behavior and reports reproduced regressions only. | `tester`, `webapp-testing`, `playwright-cli` |
+| `regression-hunter` | code-quality | `sistemigro-tester` for changed existing flows | Checks the plan's regression surface against prior behavior and reports reproduced regressions only. | `webapp-testing`, `playwright-cli` |
 | `keyword-opportunity-researcher` | marketing | `sistemigro-marketing-specialist` for keyword-gap requests | Checks localized Google organic rankings, accounts for supported languages and business locations, and returns 25 relevant keywords outside the app's top five with intent, position, suggested target pages, and available metrics. Uses live OpenSEO data; it reports when ranking evidence is unavailable and does not invent rankings or metrics. | `keyword-research` |
 
 The agents use the same role instructions and matching skills in each host.
@@ -344,8 +344,10 @@ does not depend on a skill being invoked first.
 Every reply defaults to ASD-STE100 simplified technical English compressed to
 `caveman`'s `full` level: same technical substance, roughly 75% fewer output
 tokens. One idea per sentence, active voice, the same term for the same thing,
-and no articles, filler, hedging or volunteered extras. Code, exact error text
-and identifiers stay verbatim.
+and no articles, filler or hedging. A reply answers what was asked and says what
+it means for you; a risk, a blocker or a finding outside the request is raised,
+while recaps, alternatives and unasked next steps are not. Code, exact error
+text and identifiers stay verbatim.
 
 The rule reaches an agent by two independent paths, so neither install route
 loses it:
