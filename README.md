@@ -128,6 +128,21 @@ Project scope takes precedence over global scope in every host, so a project
 can still override a globally installed skill or agent with its own copy under
 the same name.
 
+### Keep the install up to date
+
+Skills are tracked with their source, so they update in place. This updates every
+one of them, then re-renders the agents and the routing block from what came
+down:
+
+```bash
+bash .agents/skills/setup/scripts/update-skills.sh            # this project
+bash .agents/skills/setup/scripts/update-skills.sh --global   # user scope
+```
+
+Add `--prune` to drop skills deleted upstream, or `--discover` to pick up skills
+newly added to a source you already track. Adding a new source to `skills.txt`
+is an install, so use `install-all.sh` for that.
+
 ### 3. Configure any required MCP connections
 
 The MCP connections below are separate from the one-command skill and agent

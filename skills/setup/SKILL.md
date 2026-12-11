@@ -43,6 +43,26 @@ Playwright Agent CLI for the project.
 
 4. Tell the user to start a new session so the newly installed skills are loaded.
 
+## Updating an existing install
+
+Installed skills are tracked with their source, so they update in place. Run the
+updater instead of a fresh install:
+
+```bash
+bash "$SKILL_DIR/scripts/update-skills.sh"            # this project
+bash "$SKILL_DIR/scripts/update-skills.sh" --global   # the user-scope install
+```
+
+It updates every tracked skill to its latest version, re-renders the agents and
+the routing block from what came down, then lists each installed skill with its
+source. Two optional flags: `--prune` removes skills deleted upstream, and
+`--discover` installs skills newly added to a source already tracked. Report the
+same way as an install: what updated, what failed, and whether the agents and
+routing refreshed.
+
+Adding a source to `skills.txt` is an install, not an update, so run
+`install-all.sh` for that.
+
 ## Global installation
 
 Pass `--global` to install once for every project instead of per project:
