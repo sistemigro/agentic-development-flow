@@ -1,8 +1,8 @@
 ---
 name: sistemigro-tester
 description: Independently verify that code works and report findings without fixing it. Use whenever the user asks whether something works, wants a suite run or a change verified, and for the tester round of the plan-implement-review-test flow.
-model: inherit
-effort: high
+model: haiku
+effort: medium
 color: orange
 tools: Read, Grep, Glob, Bash, Write, Agent, Skill
 disallowedTools: Edit, NotebookEdit

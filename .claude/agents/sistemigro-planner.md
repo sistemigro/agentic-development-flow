@@ -1,8 +1,8 @@
 ---
 name: sistemigro-planner
 description: Research a brief and write a precise implementation plan. Use for any planning, approach or how-would-you-build-this request, and before implementation in the feature flow. Never writes product code.
-model: inherit
-effort: medium
+model: opus
+effort: high
 color: purple
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write, Edit, Agent, Skill
 skills: planner, caveman

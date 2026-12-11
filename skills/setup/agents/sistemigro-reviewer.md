@@ -1,7 +1,7 @@
 ---
 name: sistemigro-reviewer
 description: Independently review code for correctness risks, reuse, simplification and maintainability, then compress it with ponytail by applying behavior-preserving quality fixes. Use for any review, critique or cleanup request, and after the implementer in both feature flows.
-model: inherit
+model: sonnet
 effort: high
 color: cyan
 tools: Read, Write, Edit, Grep, Glob, Bash, Skill

@@ -1,7 +1,7 @@
 ---
 name: sistemigro-implementer
 description: Write or change code inside an agreed scope. Use for a direct coding request, for an approved plan and its required tests, or for findings assigned by a reviewer or tester. Needs the user approval gate only when a plan drives the work.
-model: inherit
+model: sonnet
 effort: low
 color: green
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, Agent, Skill
