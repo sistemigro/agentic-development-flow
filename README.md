@@ -106,11 +106,11 @@ bash .agents/skills/setup/scripts/install-all.sh
 This one command installs the skills listed in this repository, creates the
 native agent files for Claude Code, Codex, and Cursor, adds prompt-based agent
 routing to `CLAUDE.md` and `AGENTS.md`, sets up Playwright, and installs RTK
-command-output compression. It preserves existing instructions in those files and
+command-output compression and TokenEconomizer. It preserves existing instructions in those files and
 refreshes only its marked section. It continues through the skill sources if one
 fails, then reports setup errors.
 
-Pass `--no-rtk` to skip the RTK step.
+Pass `--no-rtk` or `--no-te` to skip either of those two steps.
 
 ### Install once for every project instead
 
@@ -128,6 +128,7 @@ bash .agents/skills/setup/scripts/install-all.sh --global
 | Routing | `./CLAUDE.md`, `./AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` |
 | Playwright | set up | skipped; run per project |
 | RTK | installed, hook at user scope | installed, hook at user scope |
+| TokenEconomizer | installed per user, learns per repository | same |
 
 The global routing targets are each host's own user-level instructions file. A
 repo-root `CLAUDE.md` or `AGENTS.md` is only read inside a project, so the
@@ -177,6 +178,33 @@ in full.
 Only the Apache-2.0 CLI is installed. RTK's pipelines, which can route file
 content to a model you nominate, and `rtk-proxy`, which is BUSL-1.1 and sits in
 the provider API path, are both left off.
+
+### Stop paying twice for the same lesson
+
+[TokenEconomizer](https://github.com/microsoft/TokenEconomizer) (Microsoft
+Research and UC Berkeley, MIT) learns from a repository's past sessions and cuts
+three kinds of repeated waste: facts the agent keeps rediscovering, tool
+definitions the repository never uses, and turns stuck in a failing loop. The
+agent's model and code are untouched, its own model calls run on your existing
+login, and what it learns stays in `~/.tokeneconomizer`.
+
+Setup clones it to `~/.tokeneconomizer-src`, installs the Claude Code plugin,
+and sets two things globally:
+
+| Setting | Ours | Upstream | Why |
+| --- | --- | --- | --- |
+| `toolprune` | `propose` | `on` | A deny rule waits for your approval. Our agents already declare narrow tool lists, and a role used rarely looks unused. |
+| `microskills` | `on` | `off` | The mechanism that pays here: every verification round otherwise rediscovers how to run this project's checks. |
+
+The loop guard stays at its default. It redirects a stuck turn once, then tells
+you — it never stops a turn itself, which leaves our three-round fix cap in
+charge of the hand-offs between roles.
+
+Two steps are yours, inside Claude Code: trust the folder and run
+`/tokeneconomizer:status`, then `/tokeneconomizer:toolprune refresh-catalog`
+once per machine and after each Claude Code update. A proposed deny list waits
+for `/tokeneconomizer:toolprune apply`, and `/tokeneconomizer:config` prints
+every setting in effect. Needs Python 3.10 or newer.
 
 ### 3. Configure any required MCP connections
 

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Install or refresh all of Iulian's standard agent skills into the current project from the shared skills.txt list, then set up the Playwright Agent CLI and RTK command-output compression. Use only when explicitly asked to set up, install, refresh or bootstrap skills or a project.
+description: Install or refresh all of Iulian's standard agent skills into the current project from the shared skills.txt list, then set up the Playwright Agent CLI, RTK command-output compression and TokenEconomizer. Use only when explicitly asked to set up, install, refresh or bootstrap skills or a project.
 disable-model-invocation: true
 allowed-tools: Bash(bash:*), Bash(npx:*)
 ---
@@ -32,9 +32,15 @@ user.
    `.claude/skills/playwright-cli` (Claude Code), and downloads missing
    browsers. Playwright setup needs Node 20+.
 
-   The script finishes by installing RTK and registering its agent hook at user
-   scope, so command output reaches the agent compressed. Pass `--no-rtk` to
-   skip that step, or run `scripts/install-rtk.sh` on its own later.
+   The script then installs RTK and registers its agent hook at user scope, so
+   command output reaches the agent compressed. Pass `--no-rtk` to skip that
+   step, or run `scripts/install-rtk.sh` on its own later.
+
+   Last, it installs TokenEconomizer as a Claude Code plugin, cloned to
+   `~/.tokeneconomizer-src`, with `toolprune=propose` and `microskills=on` set
+   globally. Pass `--no-te` to skip it, or run
+   `scripts/install-tokeneconomizer.sh` later. It needs Python 3.10+ and the
+   `claude` CLI.
 
 2. Report the result: which sources installed, which failed, the final
    `N installed, N failed` line, the number of shared agents installed or any
@@ -45,12 +51,17 @@ user.
    restart the agent for the hook to take effect. `rtk gain` then shows what it
    saved.
 
-4. For each failure, show the captured error output for that source and suggest a
+4. Report whether TokenEconomizer installed, then give the user its two manual
+   steps: trust the folder and run `/tokeneconomizer:status`, then
+   `/tokeneconomizer:toolprune refresh-catalog` once per machine. Say that a
+   proposed deny list waits for `/tokeneconomizer:toolprune apply`.
+
+5. For each failure, show the captured error output for that source and suggest a
    concrete fix — usually a typo in the `owner/repo` shorthand, a private
    repository needing `gh auth login`, or a `--skill` name absent from that
    source (check with `npx skills add <source> --list`).
 
-5. Tell the user to start a new session so the newly installed skills are loaded.
+6. Tell the user to start a new session so the newly installed skills are loaded.
 
 ## Updating an existing install
 
@@ -92,7 +103,8 @@ browser configuration for a single project, so run
 `scripts/install-playwright.sh` from a project root when that project needs it.
 
 RTK runs in both modes. Its hook is registered at user scope with `rtk init -g`,
-so one run covers every project.
+so one run covers every project. TokenEconomizer runs in both modes too: the
+plugin and its settings are per user, and what it learns is per repository.
 
 Project scope wins over global scope in every host, so a project can still
 override a globally installed skill or agent by shipping its own copy under the
