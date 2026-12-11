@@ -27,7 +27,7 @@ cloudflare/security-audit-skill | Security audit of code before client work goes
 SNLabat/SEO-GEO-AEO-Skill | SEO, GEO and AEO audits of client sites: search rankings, schema markup, and visibility in AI answer engines. | marketing
 every-app/open-seo  keyword-research | Live keyword opportunities, localized Google SERPs, ranking positions and search-demand metrics through OpenSEO MCP. | marketing
 DietrichGebert/ponytail  ponytail | Used by the implementer for minimal, complete implementations, and by the reviewer for the compression pass that applies behavior-preserving quality fixes after implementation. | code-quality
-mattpocock/skills  grill-me  grilling | `grill-me` interviews the user and calls `grilling` for the shared interview method. | planning
+mattpocock/skills  grilling | The round-based interview the flow runs before planning, and the implementer runs on an ambiguous direct request. Invocable by an agent and by `/grilling`. | planning
 
 # --- backend platforms --------------------------------------------------------
 supabase/agent-skills  supabase  supabase-postgres-best-practices | Official, maintained Supabase skills: `supabase` for platform, client, auth, CLI, MCP and debugging behavior, and `supabase-postgres-best-practices` for the Postgres rule set (query performance, indexes, schema, locking, connections, RLS authoring). Our `supabase-conventions` skill sits on top with the house process and defers to these on their layers. | code-quality, security

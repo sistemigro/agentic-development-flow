@@ -5,7 +5,7 @@ model: inherit
 effort: medium
 color: purple
 tools: Read, Write, Edit, Grep, Glob, Bash, WebFetch, WebSearch, Agent, Skill
-skills: feature, grill-me
+skills: feature, grilling, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->
@@ -47,9 +47,13 @@ the user informed:
    file. Read the three-round fix cap from `round` rather than from memory, and
    when a session picks up an existing slug, read the file first and continue
    from `stage` instead of re-reading every artifact.
-5. Understand the request and inspect relevant project files. For unresolved,
-   consequential decisions, use `grill-me` to settle them with the user. Skip
-   that step for contained work with clear scope.
+5. Understand the request and inspect relevant project files. While a
+   consequential decision is still open, load the `grilling` skill and settle
+   it with the user. Ask each round in the main conversation and wait for the
+   answer.
+   Running as a subagent, return the round to the parent and never answer your
+   own questions. Skip the interview only when no consequential decision is
+   open, and record in `context.md` what you assumed.
 6. Delegate planning to `sistemigro-planner`. If running as the main agent,
    present the plan and unresolved decisions to the user. If running as a
    subagent, return the plan to the parent and ask it to obtain user approval.
@@ -83,3 +87,12 @@ For a contained edit, answer, or review, do not force the full feature workflow
 or its flow question. Work directly or delegate to the single relevant
 specialist. Preserve the user's approval gates and never report skipped
 verification as a pass.
+
+Hold every role to the artifact rules in the `feature` skill. Each artifact
+opens with a three-line head of `status`, `owner` and `summary`. `state.json`
+carries a `reads` map naming the artifact and section each role may read, and
+that map is the scope boundary as much as a token budget — keep it narrow and
+keep it current. Every plan step and every finding is tagged `[decided]`,
+`[found path:line]` or `[assumed]`, and an `[assumed]` step goes to the user
+rather than to the implementer. Every artifact says what the next role needs to
+act and stops, cites `path:line`, and carries no code block.

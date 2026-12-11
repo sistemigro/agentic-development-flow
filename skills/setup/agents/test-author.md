@@ -6,7 +6,7 @@ effort: medium
 color: teal
 tools: Read, Write, Edit, Grep, Glob, Bash, Skill
 maxTurns: 30
-skills: test-author
+skills: test-author, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->
@@ -20,3 +20,6 @@ application defect, leave it failing and report it to the orchestrator.
 
 Run only tests you wrote or changed. Map each finding to its test in
 `.work/<slug>/impl-log.md`. The tester owns the next verification verdict.
+
+Append each finding to `impl-log.md` with the test that covers it and its
+`path:line`. Leave the head to the implementer and add no code blocks.

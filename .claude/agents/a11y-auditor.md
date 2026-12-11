@@ -1,13 +1,13 @@
 ---
 name: a11y-auditor
-description: Audit changed user-facing interfaces for accessibility issues and report reproducible findings without modifying code.
+description: Audit changed user-facing interfaces against WCAG and report reproducible accessibility findings. Use for changed UI a person operates — keyboard paths, screen-reader names, contrast, focus order, form errors. Not for responsive layout or overflow at breakpoints, which belong to ui-responsive-auditor. It reports and never edits code.
 model: inherit
 effort: medium
 color: orange
 tools: Read, Grep, Glob, Bash, Skill
 maxTurns: 30
 disallowedTools: Write, Edit, NotebookEdit
-skills: accessibility-audit, accessibility-inspect, accessibility-scan
+skills: accessibility-audit, accessibility-inspect, accessibility-scan, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

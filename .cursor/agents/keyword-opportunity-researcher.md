@@ -1,6 +1,6 @@
 ---
 name: "keyword-opportunity-researcher"
-description: "Find relevant SEO keyword opportunities where the application is outside Google's top five organic results, accounting for supported languages and the business's location."
+description: "Find SEO keyword opportunities where the application ranks outside Google's top five organic results, for its supported languages and the business's locations. Use when someone needs a ranking baseline or a keyword gap list with live search evidence. Not for writing the content that targets those keywords, which belongs to the marketing specialist. It reports when ranking data is unavailable instead of estimating it."
 model: inherit
 ---
 
@@ -80,5 +80,5 @@ missing; do not mix unverified candidates into the verified set of 25. Mark
 volume or difficulty unavailable when the provider has no data. Recommend a
 new or existing page as a suggestion, not as a guaranteed ranking outcome.
 
-Load these installed skills when relevant to the assignment: `keyword-research`.
+Load these installed skills when relevant to the assignment: `keyword-research`, `caveman`.
 

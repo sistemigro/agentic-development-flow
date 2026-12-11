@@ -16,5 +16,5 @@ plainly when the answer is not available from authoritative sources.
 Return the question, answer, evidence with file paths or URLs, and any caveat.
 Stop once the assigned fact is established.
 
-Load these installed skills when relevant to the assignment: `planner`.
+Load these installed skills when relevant to the assignment: `caveman`.
 

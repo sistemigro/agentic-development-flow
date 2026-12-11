@@ -25,12 +25,18 @@ options:
 - `plan-implement-review` — planner, implementer, reviewer.
 - `plan-implement-review-test` — planner, implementer, reviewer, tester.
 
-Ask this every time this workflow starts, including for a small request, and
-wait for the answer before taking any other step. The answer decides only
-whether a tester verification round runs; the reviewer runs in both flows. If
-the user already named a flow in the request, treat that as the answer instead
-of asking again. Never choose on the user's behalf, and do not switch flows
-later unless the user asks.
+Ask this every time this workflow starts, and wait for the answer before taking
+any other step. The answer decides only whether a tester verification round
+runs; the reviewer runs in both flows. If the user already named a flow in the
+request, treat that as the answer instead of asking again. Never choose on the
+user's behalf, and do not switch flows later unless the user asks.
+
+The question belongs to this workflow only. A question, a contained edit, a
+one-off review, a plan the user asked for on its own — none of those start the
+workflow, so none of them gets the flow question. Use the single role that fits
+and keep its boundaries; each role skill has a Standalone use section for
+exactly that. Start this workflow when the work needs distinct planning,
+implementation and review roles, and say so when you do.
 
 ## 2. Decide where the work happens
 
@@ -74,7 +80,13 @@ advances. It is the orchestrator's own record, so no other role writes it:
   "plan": ".work/saved-searches/plan.md",
   "plan_approved": true,
   "artifacts": [".work/saved-searches/impl-log.md", ".work/saved-searches/code-review-01.md"],
-  "verdicts": { "review": "pass", "test": null }
+  "verdicts": { "review": "pass", "test": null },
+  "reads": {
+    "planner": ["context.md"],
+    "implementer": ["plan.md#Steps", "plan.md#Tests required"],
+    "reviewer": ["plan.md#Steps", "plan.md#Out of scope", "impl-log.md"],
+    "tester": ["plan.md#Tests required", "plan.md#Regression surface", "impl-log.md", "code-review-01.md"]
+  }
 }
 ```
 
@@ -86,13 +98,56 @@ rounds is read from it rather than from memory. When a session picks up an
 existing slug, read this file first and continue from `stage` instead of
 re-reading every artifact.
 
+### Artifact rules
+
+Four rules keep the hand-off small enough to be cheap and narrow enough to hold
+scope. Every role follows them.
+
+**Open with a head.** The first three lines of every artifact are its summary, so
+a later role can decide from the head alone whether to open the body:
+
+```
+status: pass | fail | blocked | draft
+owner: planner | implementer | reviewer | tester | test-author
+summary: <one line, what this artifact concludes>
+```
+
+**Read by contract.** `state.json`'s `reads` map names the artifact and the
+section each role may read. Read those, plus the head of every other artifact.
+Open another body only when a head says `fail` or `blocked`, or when the user
+asks. A role that needs a section outside its contract asks the orchestrator
+instead of reading around it. The contract is also the scope boundary: the
+reviewer never reads the brief's wish list, so it cannot widen the change.
+
+**Tag every claim with its basis.** Each plan step, each finding, each logged
+decision carries one tag:
+
+- `[decided]` — the user settled it. Build it as written.
+- `[found src/auth/session.ts:42]` — evidence in the repository, with the
+  location.
+- `[assumed]` — nobody confirmed it. An implementer never builds an
+  `[assumed]` step: it raises it and waits.
+
+**Write for the next role, not for the archive.** Each artifact says what that
+role needs to act and stops. No artifact contains a code block: cite `path:line`
+and let the reader open the file. One verbatim line is allowed for an exact
+error or the command that produced it.
+
 ## 4. Settle decisions
 
-For a substantial or ambiguous request, invoke `grill-me` in the current
-conversation before planning. Ask questions in rounds, grouped by dependency, and
-continue until the remaining decisions are settled or explicitly recorded as
-unresolved. Do not grill a contained change whose scope is already clear. Add
-settled decisions to `context.md`.
+For a substantial or ambiguous request, load the `grilling` skill in the current
+conversation before planning. The user can start the same interview with
+`/grilling`.
+
+Ask the questions in rounds, grouped by dependency, each round in the main
+conversation, and wait for the user's answers before the next round. The
+decisions are the user's; look up facts yourself instead of asking. A role
+running as a subagent has no user to ask, so it returns the round to the parent
+and never answers its own questions.
+
+Continue until the remaining decisions are settled or recorded as unresolved.
+Skip the interview only when no consequential decision is open, and then record
+in `context.md` what you assumed. Add every settled decision to `context.md`.
 
 ## 5. Plan and get approval
 
@@ -168,5 +223,8 @@ specialist does not replace the implementer or the user's approval gate.
   the tester in the test flow.
 - Do not silently treat skipped checks as passes.
 - Keep the implementation log and review reports under `.work/<slug>/`, and keep
-  `state.json` current so an interrupted flow resumes without guesswork.
+  `state.json` current — `stage`, `round` and `reads` — so an interrupted flow
+  resumes without guesswork and each role loads only its contract.
+- Heads first: read the three-line head of every artifact, and the body only
+  when the contract names it or a head reports `fail` or `blocked`.
 - Report anything noticed but left outside the plan.

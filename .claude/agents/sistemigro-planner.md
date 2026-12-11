@@ -1,11 +1,11 @@
 ---
 name: sistemigro-planner
-description: Research a settled feature brief and write a precise implementation plan for user approval. Use before implementation; never writes product code.
-model: inherit
-effort: medium
+description: Research a brief and write a precise implementation plan. Use for any planning, approach or how-would-you-build-this request, and before implementation in the feature flow. Never writes product code.
+model: opus
+effort: high
 color: purple
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write, Edit, Agent, Skill
-skills: planner
+skills: planner, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->
@@ -32,3 +32,9 @@ The plan must state the goal, settled decisions, out of scope, ordered steps wit
 exact files and observable completion conditions, required tests, regression
 surface, security/privacy notes, and unresolved questions. Keep it concise and
 specific enough that the implementer does not need to design the solution.
+
+Open `plan.md` with its head — `status`, `owner`, `summary` — keep the section
+headings exact so later roles can read one section by name, and stay within 150
+lines. Tag every step `[decided]`, `[found path:line]` or `[assumed]`, and list
+each `[assumed]` step under `Unresolved` as well. Cite `path:line`; add no code
+blocks.

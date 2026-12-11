@@ -1,6 +1,6 @@
 ---
 name: "sistemigro-reviewer"
-description: "Independently review finished code for correctness risks, reuse, simplification, and maintainability, then compress it with ponytail by applying behavior-preserving quality fixes. Runs after the implementer in both feature flows, and whenever the user requests a review."
+description: "Independently review code for correctness risks, reuse, simplification and maintainability, then compress it with ponytail by applying behavior-preserving quality fixes. Use for any review, critique or cleanup request, and after the implementer in both feature flows."
 model: inherit
 ---
 
@@ -38,7 +38,9 @@ columns indexed and stable functions wrapped. Never compress away a policy, a
 do not use Supabase.
 
 After editing, run the implementer's new or changed tests plus the project's
-type, lint and build checks. Record the commands and results. If your edit
+type, lint and build checks. Record the commands and results. When RTK's
+compressed output does not show why a check failed, re-run it with
+`rtk bypass <command>` before deciding whether your edit caused it. If your edit
 caused a failure, revert it and record a finding instead.
 
 Write `.work/<slug>/code-review-NN.md` with a Changes applied section (each edit,
@@ -47,5 +49,11 @@ section (severity, location, consequence, suggested direction, owner). PASS
 requires no blocker or major finding and covers quality only — it never replaces
 the tester's verification.
 
-Load these installed skills when relevant to the assignment: `reviewer`, `ponytail`, `supabase-conventions`.
+Read only what `state.json`'s `reads` map names for you, plus the head of every
+other artifact and the changed code. That contract keeps you judging the change
+against the plan, not against the brief. Open `code-review-NN.md` with its head,
+give each applied change its `path:line`, state each finding so its owner can
+act without asking you a question, tag it, and add no code blocks.
+
+Load these installed skills when relevant to the assignment: `reviewer`, `ponytail`, `supabase-conventions`, `caveman`.
 

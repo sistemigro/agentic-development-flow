@@ -1,6 +1,6 @@
 ---
 name: test-author
-description: Add tests for new, unplanned cases found during independent verification. The tester delegates this work and owns the final verification verdict.
+description: Add or update tests without touching application code. Use whenever the user asks for tests or coverage for existing behavior, and for the new, unplanned cases a tester finds during verification.
 ---
 
 # Test author
@@ -14,3 +14,14 @@ and report that to the orchestrator for the implementer.
 Run only the tests you wrote or changed. Record each finding-to-test mapping in
 `.work/<slug>/impl-log.md` and return the test results. The tester owns the next
 verification verdict.
+
+## Standalone use
+
+For a direct request, the user names the cases to cover. Add or update test
+files only, follow the project's test conventions, run what you wrote, and
+report the result in the reply.
+
+## Artifact rules
+
+Append each finding to `impl-log.md` with the test that now covers it and its
+`path:line`. Leave the head to the implementer, and add no code blocks.

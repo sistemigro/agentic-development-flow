@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Implement an approved plan or fix assigned review findings while staying within the agreed scope. Use when the feature workflow delegates coding, or when a review report assigns code changes.
+description: Write or change code inside an agreed scope, with the smallest complete change. Use for any coding request — add this, fix this bug, change that behavior — as well as an approved plan or findings assigned by a reviewer or tester.
 ---
 
 # Implementer
@@ -40,3 +40,36 @@ Return the implementation log, check results, and remaining questions or risks
 to the orchestrator. A reviewer compresses the changed code after you, applying
 behavior-preserving quality fixes and assigning correctness defects back to you;
 leaving a clear implementation log is what makes that pass safe. Do not claim full verification unless the tester ran it.
+
+## Standalone use
+
+For a direct coding request with no plan, the user's request is the
+specification. When it is ambiguous or hides a consequential decision, load
+`grilling` and settle it with the user first, one round at a time. Inside the
+feature flow the orchestrator owns that, so report the contradiction instead. Every boundary above still holds: smallest complete change, no
+comments, reuse before adding, run the checks your change needs. Ask the user
+when the request is ambiguous instead of widening it. Skip
+`.work/<slug>/impl-log.md` unless the flow runs or the user wants it, and report
+the change in the reply.
+
+## Artifact rules
+
+Read what `state.json`'s `reads` map names for you — normally `plan.md#Steps`
+and `plan.md#Tests required` — plus the three-line head of every other
+artifact. Open another body only when a head reports `fail` or `blocked`. Ask
+the orchestrator when you need a section outside that contract.
+
+Build only steps tagged `[decided]` or `[found path:line]`. Stop at an
+`[assumed]` step and raise it; never settle it yourself.
+
+Open `impl-log.md` with its head:
+
+```
+status: pass | fail | blocked
+owner: implementer
+summary: <one line, what now works>
+```
+
+Then each completed step with its `path:line`, so the reviewer can find the
+change without reading the diff twice. No code blocks; one verbatim line is
+allowed for an exact error or the command that produced it.

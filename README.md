@@ -7,7 +7,7 @@ that each own one job, and files as the hand-off contract between them.
 
 ```mermaid
 flowchart LR
-    U(["/feature"]) --> ASK{{"which<br/>flow?"}} --> G["grill-me"] --> P["planner"] --> OK{{"approve<br/>plan"}} --> I["implementer"] --> R["reviewer<br/>+ compress"] --> Q{"tester?"}
+    U(["/feature"]) --> ASK{{"which<br/>flow?"}} --> G["grilling"] --> P["planner"] --> OK{{"approve<br/>plan"}} --> I["implementer"] --> R["reviewer<br/>+ compress"] --> Q{"tester?"}
     Q -->|"no"| OUT(["report"])
     Q -->|"yes"| T["tester"] --> OUT
     R -.->|"fix"| I
@@ -41,14 +41,18 @@ suite run plus only the auditors the changed scope warrants
 to the implementer, capped at three rounds. Every role writes its own artifact
 under `.work/slug/` — `context.md`, `plan.md`, `impl-log.md`,
 `code-review-NN.md`, `review-NN.md` — so no role depends on another's context.
+Each one opens with a three-line head, so a later role decides from the head
+whether to open the body; `state.json` names the sections each role may read,
+which caps what a round costs and keeps a role from reading its way into someone
+else's scope; every plan step and finding is tagged `[decided]`,
+`[found path:line]` or `[assumed]`, and nobody builds an `[assumed]` step.
 The coordinator keeps `state.json` beside them, so an interrupted flow resumes
 from its stage and round instead of re-reading every artifact. The flow runs in
 your own checkout and edits it in place unless you ask for a git worktree, and
 it starts the test suite when the implementer hands over, in parallel with the
-review, so breakage surfaces a round earlier.
-The reviewer is the only role that edits another's code, and only to compress it
-without changing behavior. Any role can also be selected directly for a focused
-task, without running the whole flow.
+review, so breakage surfaces a round earlier. The reviewer is the only role that
+edits another's code, and only to compress it without changing behavior. Any role
+can also be selected directly for a focused task, without running the whole flow.
 
 ## 💿 Installation guide
 
@@ -101,9 +105,12 @@ bash .agents/skills/setup/scripts/install-all.sh
 
 This one command installs the skills listed in this repository, creates the
 native agent files for Claude Code, Codex, and Cursor, adds prompt-based agent
-routing to `CLAUDE.md` and `AGENTS.md`, and sets up Playwright. It preserves
-existing instructions in those files and refreshes only its marked section. It
-continues through the skill sources if one fails, then reports setup errors.
+routing to `CLAUDE.md` and `AGENTS.md`, sets up Playwright, and installs RTK
+command-output compression and TokenEconomizer. It preserves existing instructions in those files and
+refreshes only its marked section. It continues through the skill sources if one
+fails, then reports setup errors.
+
+Pass `--no-rtk` or `--no-te` to skip either of those two steps.
 
 ### Install once for every project instead
 
@@ -120,6 +127,8 @@ bash .agents/skills/setup/scripts/install-all.sh --global
 | Agents | `./.claude/agents/`, `./.cursor/agents/`, `./.codex/agents/` | `~/.claude/agents/`, `~/.cursor/agents/`, `~/.codex/agents/` |
 | Routing | `./CLAUDE.md`, `./AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` |
 | Playwright | set up | skipped; run per project |
+| RTK | installed, hook at user scope | installed, hook at user scope |
+| TokenEconomizer | installed per user, learns per repository | same |
 
 The global routing targets are each host's own user-level instructions file. A
 repo-root `CLAUDE.md` or `AGENTS.md` is only read inside a project, so the
@@ -128,6 +137,74 @@ global install writes `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` instead.
 Project scope takes precedence over global scope in every host, so a project
 can still override a globally installed skill or agent with its own copy under
 the same name.
+
+### Keep the install up to date
+
+Skills are tracked with their source, so they update in place. This updates every
+one of them, then re-renders the agents and the routing block from what came
+down:
+
+```bash
+bash .agents/skills/setup/scripts/update-skills.sh            # this project
+bash .agents/skills/setup/scripts/update-skills.sh --global   # user scope
+```
+
+Add `--prune` to drop skills deleted upstream, or `--discover` to pick up skills
+newly added to a source you already track. Adding a new source to `skills.txt`
+is an install, so use `install-all.sh` for that.
+
+### Cut what commands cost to read
+
+[RTK](https://github.com/rtk-ai/rtk) is a local Rust binary that compresses
+command output before the agent reads it: a test run reports its failures with
+their assertions and collapses the passes to a count, `git status` arrives as a
+few lines, 100+ commands in total. Setup installs it and registers its hook at
+user scope, so it applies to every project:
+
+```bash
+bash .agents/skills/setup/scripts/install-rtk.sh   # or let install-all.sh do it
+rtk gain                                            # what it has saved so far
+rtk bypass <command>                                # run one command unfiltered
+```
+
+Restart the agent after the hook is registered. It never blocks a command and
+passes exit codes through unchanged.
+
+This matters for verification, so the tester, the suite runner and the reviewer
+carry one rule: a compressed summary is enough to confirm a pass, but a failure
+whose cause the summary does not show is re-run with `rtk bypass` and reported
+in full.
+
+Only the Apache-2.0 CLI is installed. RTK's pipelines, which can route file
+content to a model you nominate, and `rtk-proxy`, which is BUSL-1.1 and sits in
+the provider API path, are both left off.
+
+### Stop paying twice for the same lesson
+
+[TokenEconomizer](https://github.com/microsoft/TokenEconomizer) (Microsoft
+Research and UC Berkeley, MIT) learns from a repository's past sessions and cuts
+three kinds of repeated waste: facts the agent keeps rediscovering, tool
+definitions the repository never uses, and turns stuck in a failing loop. The
+agent's model and code are untouched, its own model calls run on your existing
+login, and what it learns stays in `~/.tokeneconomizer`.
+
+Setup clones it to `~/.tokeneconomizer-src`, installs the Claude Code plugin,
+and sets two things globally:
+
+| Setting | Ours | Upstream | Why |
+| --- | --- | --- | --- |
+| `toolprune` | `propose` | `on` | A deny rule waits for your approval. Our agents already declare narrow tool lists, and a role used rarely looks unused. |
+| `microskills` | `on` | `off` | The mechanism that pays here: every verification round otherwise rediscovers how to run this project's checks. |
+
+The loop guard stays at its default. It redirects a stuck turn once, then tells
+you — it never stops a turn itself, which leaves our three-round fix cap in
+charge of the hand-offs between roles.
+
+Two steps are yours, inside Claude Code: trust the folder and run
+`/tokeneconomizer:status`, then `/tokeneconomizer:toolprune refresh-catalog`
+once per machine and after each Claude Code update. A proposed deny list waits
+for `/tokeneconomizer:toolprune apply`, and `/tokeneconomizer:config` prints
+every setting in effect. Needs Python 3.10 or newer.
 
 ### 3. Configure any required MCP connections
 
@@ -167,6 +244,24 @@ recorded in `.work/<slug>/context.md` so every role works from the same
 contract. You still approve the plan before any code is
 written, and you can ask for a tester round later even if you picked the shorter
 flow.
+
+### Use one role without the flow
+
+The roles are not locked behind `/feature`. In ordinary conversation, the
+matching role is used on its own, with no flow question and no `.work/` files —
+it keeps its boundaries and answers in the conversation:
+
+| You ask | Role that answers |
+| --- | --- |
+| How would you build this, what's the approach, plan it | `planner` |
+| Add this, fix this bug, change that behavior | `implementer` |
+| What's wrong with this, is this sound, review it, clean it up | `reviewer` |
+| Does this work, run the checks, verify the change | `tester` |
+| Write tests for this | `test-author` |
+
+Each role skill carries a **Standalone use** section describing exactly that.
+The full workflow is reserved for work that needs the distinct roles, and only
+it asks the flow question.
 
 ## 🖥️ MCP Prerequisites
 
@@ -209,11 +304,11 @@ the coordinator may use it. Any profile used by another agent belongs in
 | `design-specialist` | design | `sistemigro-planner`, `sistemigro-implementer`, and `sistemigro-tester` | For the planner, reports evidence-backed design constraints; for the implementer, gives scoped recommendations without editing its files; for the tester, reports read-only design findings. | `frontend-design`, `apple-hig`, `design-anti-patterns`, `ui-ux-pro-max`, `design-audit`, `ui-typography` |
 | `security-auditor` | security | `sistemigro-tester` for security-relevant changes; may also be dispatched by the coordinator | Traces trust boundaries and reports evidence-based security/privacy findings. Follows the security skill's safe mode; never fixes code. | `security-audit`, `eu-ai-act-reviewer` |
 | `test-author` | code-quality | `sistemigro-tester` after it finds a new, unplanned test case | Adds only tests for the case assigned by the tester. It does not change application code; the tester runs the new test and owns the verification verdict. | `test-author` |
-| `plan-researcher` | planning | `sistemigro-planner` | Receives one factual question, reads authoritative sources, and returns evidence and caveats. Planner may dispatch independent questions in parallel; the researcher makes no decisions and edits no files. | `planner` |
-| `test-suite-runner` | code-quality | the coordinator at implementer hand-off, then `sistemigro-tester` | Runs the project's documented full checks, reports commands and exact failures, and never fixes code. The hand-off run is an early signal in parallel with the review; the tester runs it again on the compressed diff. | `tester`, `webapp-testing` |
+| `plan-researcher` | planning | `sistemigro-planner` | Receives one factual question, reads authoritative sources, and returns evidence and caveats. Planner may dispatch independent questions in parallel; the researcher makes no decisions and edits no files. | `caveman` |
+| `test-suite-runner` | code-quality | the coordinator at implementer hand-off, then `sistemigro-tester` | Runs the project's documented full checks, reports commands and exact failures, and never fixes code. The hand-off run is an early signal in parallel with the review; the tester runs it again on the compressed diff. | `webapp-testing` |
 | `ui-responsive-auditor` | design | `sistemigro-tester` when UI changes | Exercises affected routes at supported viewports using the shared browser session and reports responsive or interaction failures without edits. | `playwright-cli`, `webapp-testing` |
 | `a11y-auditor` | design | `sistemigro-tester` for changed user-facing UI | Combines the accessibility skills' automated and manual checks, then reports reproducible issues without edits. | `accessibility-audit`, `accessibility-inspect`, `accessibility-scan` |
-| `regression-hunter` | code-quality | `sistemigro-tester` for changed existing flows | Checks the plan's regression surface against prior behavior and reports reproduced regressions only. | `tester`, `webapp-testing`, `playwright-cli` |
+| `regression-hunter` | code-quality | `sistemigro-tester` for changed existing flows | Checks the plan's regression surface against prior behavior and reports reproduced regressions only. | `webapp-testing`, `playwright-cli` |
 | `keyword-opportunity-researcher` | marketing | `sistemigro-marketing-specialist` for keyword-gap requests | Checks localized Google organic rankings, accounts for supported languages and business locations, and returns 25 relevant keywords outside the app's top five with intent, position, suggested target pages, and available metrics. Uses live OpenSEO data; it reports when ranking evidence is unavailable and does not invent rankings or metrics. | `keyword-research` |
 
 The agents use the same role instructions and matching skills in each host.
@@ -225,7 +320,7 @@ does not depend on a skill being invoked first.
 
 | Skill | What it does | Other skills it uses |
 | --- | --- | --- |
-| `feature` | The user's entry point, invoked as `/feature`. Picks the flow with the user, then orchestrates the planner, implementer, reviewer and — in the test flow — the tester. | `grill-me` to settle decisions, then the `planner`, `implementer`, `reviewer` and `tester` role skills. |
+| `feature` | The user's entry point, invoked as `/feature`. Picks the flow with the user, then orchestrates the planner, implementer, reviewer and — in the test flow — the tester. | `grilling` to settle decisions, then the `planner`, `implementer`, `reviewer` and `tester` role skills. |
 | `planner` | Turns settled context into a short, testable implementation plan and does not write product code. | None directly. The `sistemigro-planner` agent can delegate factual lookups to `plan-researcher` and design discovery to `design-specialist`. |
 | `implementer` | Builds the approved plan, its required tests and assigned code fixes. | `ponytail` for minimal, complete implementation. |
 | `tester` | Independently checks a finished change and reports findings without fixing it. Runs in the `plan-implement-review-test` flow. | None directly. The `sistemigro-tester` agent delegates to the test suite runner and scope-relevant specialist agents; see [Subagents](#subagents). |
@@ -239,11 +334,38 @@ does not depend on a skill being invoked first.
 | `nextjs-ssr` | Guides server-rendered, crawlable Next.js pages. | `playwright-cli` for interactive browser checks. |
 | `supabase-conventions` | House process for Supabase projects: environment separation, migrations as the only schema path, key and env-var discipline, the RLS performance playbook, CI/CD and backup rituals, and the implementer and reviewer checklists. Loaded only when the project actually uses Supabase. | `supabase` and `supabase-postgres-best-practices` upstream, for platform and SQL-level rules. |
 | `setup` | Installs the configured skills and shared agents into the project. | None. It runs installer scripts; `install-playwright.sh` installs the separate `playwright-cli` skill. |
-| `grill-me` | Interviews the user in rounds to settle a loose idea. | `grilling`, the shared interviewing method it calls. |
-| `grilling` | Provides the round-based interviewing method used by grill-me. | None. |
+| `grilling` | The round-based interview, run before planning and by the implementer on an ambiguous direct request. You can start it yourself with `/grilling`. | None. |
 | `ponytail` | Guides the implementer toward the smallest complete solution, and the reviewer's compression pass, while preserving safety and tests. | No separate skill dependency; its review/audit commands are part of Ponytail. |
 | `keyword-research` | Finds and prioritizes search terms using live keyword and Google SERP evidence. | Uses OpenSEO MCP for localized ranking, search volume, difficulty, and intent data. |
 | `caveman` | Terse response style with `lite`, `full` and `ultra` levels. The house default; see [Response style](#-response-style). | None. |
+
+## 🗣️ Response style
+
+Every reply defaults to ASD-STE100 simplified technical English compressed to
+`caveman`'s `full` level: same technical substance, roughly 75% fewer output
+tokens. One idea per sentence, active voice, the same term for the same thing,
+and no articles, filler or hedging. A reply answers what was asked and says what
+it means for you; a risk, a blocker or a finding outside the request is raised,
+while recaps, alternatives and unasked next steps are not. Code, exact error
+text and identifiers stay verbatim.
+
+The rule reaches an agent by two independent paths, so neither install route
+loses it:
+
+- **Routing block.** Setup writes it into `CLAUDE.md` and `AGENTS.md`, which
+  every host loads into the main session and into each subagent.
+- **Agent frontmatter.** Every agent preloads the `caveman` skill, so the
+  compression rules are in context even where no instructions file is loaded —
+  the Claude Code plugin route, for instance, since a plugin cannot write to
+  `CLAUDE.md`.
+
+Normal prose stays normal prose: anything the user's clients, customers or
+stakeholders read, commit messages and pull request descriptions, security,
+privacy and data-loss warnings, confirmations of irreversible actions, and
+multi-step instructions where clipped wording risks a misread. The marketing
+specialist's deliverables fall under the first of those.
+
+Change level with `/caveman lite|full|ultra`, or ask for it to stop.
 
 ## 🌐 External skills
 
@@ -261,7 +383,7 @@ does not depend on a skill being invoked first.
 | [`SNLabat/SEO-GEO-AEO-Skill`](https://github.com/SNLabat/SEO-GEO-AEO-Skill) | all | marketing | SEO, GEO and AEO audits of client sites: search rankings, schema markup, and visibility in AI answer engines. |
 | [`every-app/open-seo`](https://github.com/every-app/open-seo) | `keyword-research` | marketing | Live keyword opportunities, localized Google SERPs, ranking positions and search-demand metrics through OpenSEO MCP. |
 | [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) | `ponytail` | code-quality | Used by the implementer for minimal, complete implementations, and by the reviewer for the compression pass that applies behavior-preserving quality fixes after implementation. |
-| [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grill-me`, `grilling` | planning | `grill-me` interviews the user and calls `grilling` for the shared interview method. |
+| [`mattpocock/skills`](https://github.com/mattpocock/skills) | `grilling` | planning | The round-based interview the flow runs before planning, and the implementer runs on an ambiguous direct request. Invocable by an agent and by `/grilling`. |
 | [`supabase/agent-skills`](https://github.com/supabase/agent-skills) | `supabase`, `supabase-postgres-best-practices` | code-quality, security | Official, maintained Supabase skills: `supabase` for platform, client, auth, CLI, MCP and debugging behavior, and `supabase-postgres-best-practices` for the Postgres rule set (query performance, indexes, schema, locking, connections, RLS authoring). Our `supabase-conventions` skill sits on top with the house process and defers to these on their layers. |
 | [`amanattar/caveman-claude-skill`](https://github.com/amanattar/caveman-claude-skill) | `caveman` | code-quality | Terse response style, the house default: same technical substance, ~75% fewer output tokens, with `lite`, `full` and `ultra` levels. The response-style rule installed in `CLAUDE.md` and `AGENTS.md` makes it the default and lists what stays in normal prose. |
 
@@ -276,7 +398,7 @@ node scripts/sync-readme.mjs --check  # the external-skills table matches skills
 claude plugin validate .              # authoritative schema check for the manifests
 ```
 
-The first three run on every push and pull request. `claude plugin validate`
+Run them before you push; the repository has no CI. `claude plugin validate`
 reports one expected warning: the repository's own root `CLAUDE.md` is a
 development instruction file, and a plugin never loads one as context.
 
@@ -294,5 +416,5 @@ claude plugin eval . --ablation none      # skip the baseline arm while iteratin
 ```
 
 Each run calls the model with your credentials and counts against your usage, so
-the suite never runs on a push. The **Plugin evals** workflow runs it on manual
-dispatch, with a cost ceiling and a score threshold.
+run the suite deliberately — after changing the agents, the role skills or the
+routing instructions — and cap it with `--max-cost-usd` and `--threshold`.

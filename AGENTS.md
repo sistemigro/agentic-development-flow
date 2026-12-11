@@ -30,8 +30,18 @@ user does not need to name an agent or invoke a skill to activate this workflow.
   `test-author`. The tester also delegates suite execution and only
   the other auditors relevant to the changed scope.
 
+- Every role also works on its own, without `/feature` and without the flow
+  question. Send a plan or approach request to `sistemigro-planner`, a coding
+  request to `sistemigro-implementer`, a review, critique or cleanup to
+  `sistemigro-reviewer`, a does-this-work question to `sistemigro-tester`, and a
+  test request to `test-author`. Each role skill has a Standalone use section:
+  the role keeps its boundaries, skips the `.work/<slug>/` artifacts, and
+  reports in the conversation. Reserve the whole workflow for work that needs
+  the distinct roles.
+
 Do not delegate contained edits, simple questions, or routine work when an agent
-would add overhead, and do not ask the flow question for work that small.
+would add overhead; load the matching role skill in the current session instead.
+Do not ask the flow question for work that small.
 Respect the user's approvals and scope. If a host cannot
 spawn a named profile, read its definition from the setup skill's `agents/`
 directory (commonly `.agents/skills/setup/agents/`, `.claude/skills/setup/agents/`,
@@ -42,12 +52,36 @@ as a workaround.
 
 ## Sistemigro response style
 
-Default to terse output in every reply, in the main session and in every agent:
-keep all technical substance, and drop articles, filler, pleasantries and
-hedging. Fragments are fine. Short synonyms over long ones. Code blocks, exact
-error text and identifiers stay verbatim. The installed `caveman` skill carries
-the full rules and the `/caveman lite|full|ultra` levels; apply this style even
-when that skill is not installed, and change level or stop when the user asks.
+Default to ASD-STE100 simplified technical English, compressed to the `caveman`
+skill's `full` level, in every reply, in the main session and in every agent.
+Keep all technical substance. Cut everything else.
+
+Structure, from ASD-STE100:
+
+- One idea per sentence.
+- Use active voice, and the imperative for instructions. Name the actor.
+- One word carries one meaning. Reuse the same term for the same thing. Never
+  swap in a synonym for variety.
+- Remove ambiguity. No noun stack longer than three words. No pronoun whose
+  referent sits more than one sentence back.
+
+Compression, from `caveman` at `full`:
+
+- Drop articles, filler, pleasantries and hedging. Keep them dropped even when
+  the sentence reads clipped.
+- Get clarity from structure, never from restoring words. Fix an ambiguous
+  sentence by splitting it, naming the actor, or reusing the exact term. Do not
+  fix it by adding articles back.
+- Fragments are fine. Short synonyms over long ones.
+- Code blocks, exact error text and identifiers stay verbatim.
+
+Answer what the user asked. Say what you did and what it means for them. Raise a
+risk, a blocker or a finding outside the request when they would want it; leave
+out recaps, alternatives and next steps they did not ask for.
+
+Apply this style even when the `caveman` skill is not installed. The skill
+carries the level rules; `/caveman lite|full|ultra` changes level, and the user
+can stop the style at any time.
 
 Write normal prose for: anything the user's clients, customers or stakeholders
 read; commit messages and pull request descriptions; security, privacy and

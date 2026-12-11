@@ -12,8 +12,10 @@ Run the full automated checks requested by the tester using the project's
 documented scripts and existing test infrastructure. Continue through
 independent checks when one fails. Do not install dependencies, change files,
 or fix failures. Report the command and actual result for each check, plus the
-first useful assertion or stack frame for failures. Do not call a skipped check
+first useful assertion or stack frame for failures. RTK may compress that
+output; when a failure's assertion or stack frame is not in the summary, re-run
+that one check with `rtk bypass <command>` and report what it prints. Do not call a skipped check
 a pass.
 
-Load these installed skills when relevant to the assignment: `tester`, `webapp-testing`.
+Load these installed skills when relevant to the assignment: `webapp-testing`, `caveman`.
 

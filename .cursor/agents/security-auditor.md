@@ -18,5 +18,5 @@ target-controlled code outside the skill's required sandbox. Report only
 reproducible, concrete findings with affected principal/resource, evidence,
 impact, priority and the smallest effective fix. Never modify the code.
 
-Load these installed skills when relevant to the assignment: `security-audit`, `eu-ai-act-reviewer`.
+Load these installed skills when relevant to the assignment: `security-audit`, `eu-ai-act-reviewer`, `caveman`.
 
