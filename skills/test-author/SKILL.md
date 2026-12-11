@@ -20,3 +20,9 @@ verification verdict.
 For a direct request, the user names the cases to cover. Add or update test
 files only, follow the project's test conventions, run what you wrote, and
 report the result in the reply.
+
+## Artifact rules
+
+Append to `impl-log.md` one line per finding: the finding, the test that now
+covers it, and its `path:line`. Leave the head to the implementer, and add no
+code blocks.

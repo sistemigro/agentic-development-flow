@@ -41,6 +41,11 @@ suite run plus only the auditors the changed scope warrants
 to the implementer, capped at three rounds. Every role writes its own artifact
 under `.work/slug/` — `context.md`, `plan.md`, `impl-log.md`,
 `code-review-NN.md`, `review-NN.md` — so no role depends on another's context.
+Each one opens with a three-line head, so a later role decides from the head
+whether to open the body; `state.json` names the sections each role may read,
+which caps what a round costs and keeps a role from reading its way into someone
+else's scope; every plan step and finding is tagged `[decided]`,
+`[found path:line]` or `[assumed]`, and nobody builds an `[assumed]` step.
 The coordinator keeps `state.json` beside them, so an interrupted flow resumes
 from its stage and round instead of re-reading every artifact. The flow runs in
 your own checkout and edits it in place unless you ask for a git worktree, and

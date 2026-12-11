@@ -37,3 +37,9 @@ with commands and results, severity, expected and actual behavior, reproduction,
 and owner. Planned behavior or missing planned tests go to the implementer; a new
 case discovered during verification goes to a test author. List every skipped
 check with its reason. PASS requires no blocker or major finding.
+
+Read only what `state.json`'s `reads` map names for you, plus the head of every
+other artifact and the diff. Open `review-NN.md` with its head, keep each
+finding within 5 lines — expected, actual, command, severity, owner — tag it
+`[found path:line]` or `[assumed]`, and list each skipped check on one line. No
+code blocks, except one verbatim line for an exact error or its command.

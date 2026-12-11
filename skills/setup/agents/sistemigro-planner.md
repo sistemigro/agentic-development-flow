@@ -32,3 +32,9 @@ The plan must state the goal, settled decisions, out of scope, ordered steps wit
 exact files and observable completion conditions, required tests, regression
 surface, security/privacy notes, and unresolved questions. Keep it concise and
 specific enough that the implementer does not need to design the solution.
+
+Open `plan.md` with its head — `status`, `owner`, `summary` — keep the section
+headings exact so later roles can read one section by name, and stay within 150
+lines. Tag every step `[decided]`, `[found path:line]` or `[assumed]`, and list
+each `[assumed]` step under `Unresolved` as well. Cite `path:line`; add no code
+blocks.

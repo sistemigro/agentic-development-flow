@@ -87,3 +87,12 @@ For a contained edit, answer, or review, do not force the full feature workflow
 or its flow question. Work directly or delegate to the single relevant
 specialist. Preserve the user's approval gates and never report skipped
 verification as a pass.
+
+Hold every role to the artifact rules in the `feature` skill. Each artifact
+opens with a three-line head of `status`, `owner` and `summary`. `state.json`
+carries a `reads` map naming the artifact and section each role may read, and
+that map is the scope boundary as much as a token budget — keep it narrow and
+keep it current. Every plan step and every finding is tagged `[decided]`,
+`[found path:line]` or `[assumed]`, and an `[assumed]` step goes to the user
+rather than to the implementer. Budgets: plan within 150 lines, one log line per
+step, findings within 5 lines, no code blocks in any artifact.

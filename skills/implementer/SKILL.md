@@ -51,3 +51,25 @@ comments, reuse before adding, run the checks your change needs. Ask the user
 when the request is ambiguous instead of widening it. Skip
 `.work/<slug>/impl-log.md` unless the flow runs or the user wants it, and report
 the change in the reply.
+
+## Artifact rules
+
+Read what `state.json`'s `reads` map names for you — normally `plan.md#Steps`
+and `plan.md#Tests required` — plus the three-line head of every other
+artifact. Open another body only when a head reports `fail` or `blocked`. Ask
+the orchestrator when you need a section outside that contract.
+
+Build only steps tagged `[decided]` or `[found path:line]`. Stop at an
+`[assumed]` step and raise it; never settle it yourself.
+
+Open `impl-log.md` with its head:
+
+```
+status: pass | fail | blocked
+owner: implementer
+summary: <one line, what now works>
+```
+
+Then one line per completed step, each naming the step and its `path:line`. No
+code blocks; one verbatim line is allowed for an exact error or the command that
+produced it.

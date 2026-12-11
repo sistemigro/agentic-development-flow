@@ -38,3 +38,23 @@ verify the behavior the user named. Report commands, expected and actual
 results, and skipped checks in the reply. Skip `review-NN.md` unless the flow
 runs or the user wants the file. Never edit code or tests, and never call an
 unrun check a pass.
+
+## Artifact rules
+
+Read what `state.json`'s `reads` map names for you — normally
+`plan.md#Tests required`, `plan.md#Regression surface`, `impl-log.md` and the
+reviewer's report — plus the three-line head of every other artifact, and the
+diff. Open another body only when a head reports `fail` or `blocked`.
+
+Open `review-NN.md` with its head:
+
+```
+status: pass | fail
+owner: tester
+summary: <one line, the verdict>
+```
+
+Keep each finding within 5 lines: expected, actual, the command, severity, owner,
+tagged `[found path:line]` when you located the cause and `[assumed]` when you
+did not. List skipped checks as one line each. No code blocks, except one
+verbatim line for an exact error or the command that produced it.

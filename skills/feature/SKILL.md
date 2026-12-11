@@ -80,7 +80,13 @@ advances. It is the orchestrator's own record, so no other role writes it:
   "plan": ".work/saved-searches/plan.md",
   "plan_approved": true,
   "artifacts": [".work/saved-searches/impl-log.md", ".work/saved-searches/code-review-01.md"],
-  "verdicts": { "review": "pass", "test": null }
+  "verdicts": { "review": "pass", "test": null },
+  "reads": {
+    "planner": ["context.md"],
+    "implementer": ["plan.md#Steps", "plan.md#Tests required"],
+    "reviewer": ["plan.md#Steps", "plan.md#Out of scope", "impl-log.md"],
+    "tester": ["plan.md#Tests required", "plan.md#Regression surface", "impl-log.md", "code-review-01.md"]
+  }
 }
 ```
 
@@ -91,6 +97,41 @@ rounds, and the cap of three
 rounds is read from it rather than from memory. When a session picks up an
 existing slug, read this file first and continue from `stage` instead of
 re-reading every artifact.
+
+### Artifact rules
+
+Four rules keep the hand-off small enough to be cheap and narrow enough to hold
+scope. Every role follows them.
+
+**Open with a head.** The first three lines of every artifact are its summary, so
+a later role can decide from the head alone whether to open the body:
+
+```
+status: pass | fail | blocked | draft
+owner: planner | implementer | reviewer | tester | test-author
+summary: <one line, what this artifact concludes>
+```
+
+**Read by contract.** `state.json`'s `reads` map names the artifact and the
+section each role may read. Read those, plus the head of every other artifact.
+Open another body only when a head says `fail` or `blocked`, or when the user
+asks. A role that needs a section outside its contract asks the orchestrator
+instead of reading around it. The contract is also the scope boundary: the
+reviewer never reads the brief's wish list, so it cannot widen the change.
+
+**Tag every claim with its basis.** Each plan step, each finding, each logged
+decision carries one tag:
+
+- `[decided]` — the user settled it. Build it as written.
+- `[found src/auth/session.ts:42]` — evidence in the repository, with the
+  location.
+- `[assumed]` — nobody confirmed it. An implementer never builds an
+  `[assumed]` step: it raises it and waits.
+
+**Stay inside the budget.** The plan is at most 150 lines. The implementation log
+is one line per completed step. A finding is at most 5 lines. No artifact
+contains a code block: cite `path:line` and let the reader open the file. One
+verbatim line is allowed for an exact error or the command that produced it.
 
 ## 4. Settle decisions
 
@@ -182,5 +223,8 @@ specialist does not replace the implementer or the user's approval gate.
   the tester in the test flow.
 - Do not silently treat skipped checks as passes.
 - Keep the implementation log and review reports under `.work/<slug>/`, and keep
-  `state.json` current so an interrupted flow resumes without guesswork.
+  `state.json` current — `stage`, `round` and `reads` — so an interrupted flow
+  resumes without guesswork and each role loads only its contract.
+- Heads first: read the three-line head of every artifact, and the body only
+  when the contract names it or a head reports `fail` or `blocked`.
 - Report anything noticed but left outside the plan.

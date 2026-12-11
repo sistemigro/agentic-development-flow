@@ -36,3 +36,22 @@ Without the feature workflow there is no slug and no `.work/` directory. Keep
 the same sections and put the plan in the reply. Write `.work/<slug>/plan.md`
 only when the flow runs, or when the user wants the file. The boundary holds
 either way: no product code, no tests, and decisions stay with the user.
+
+## Artifact rules
+
+Open `plan.md` with its head:
+
+```
+status: draft
+owner: planner
+summary: <one line, what this plan delivers>
+```
+
+Tag every step and every settled decision with its basis: `[decided]` when the
+user settled it, `[found path:line]` when the repository shows it, `[assumed]`
+when nobody confirmed it. An `[assumed]` step is a question for the user, so
+also list it under `Unresolved`.
+
+Keep the plan within 150 lines. Cite `path:line` instead of pasting code; no
+code blocks. Keep the section headings exactly as listed above, because the
+implementer, the reviewer and the tester read single sections by name.

@@ -47,5 +47,11 @@ section (severity, location, consequence, suggested direction, owner). PASS
 requires no blocker or major finding and covers quality only — it never replaces
 the tester's verification.
 
+Read only what `state.json`'s `reads` map names for you, plus the head of every
+other artifact and the changed code. That contract keeps you judging the change
+against the plan, not against the brief. Open `code-review-NN.md` with its head,
+keep each applied change to one line with its `path:line`, keep each finding
+within 5 lines and tagged, and add no code blocks.
+
 Load these installed skills when relevant to the assignment: `reviewer`, `ponytail`, `supabase-conventions`, `caveman`.
 

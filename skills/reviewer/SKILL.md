@@ -82,3 +82,23 @@ of a plan and an implementation log. Report findings in the reply, and skip
 `code-review-NN.md` unless the flow runs or the user wants the file. The
 boundaries do not relax: behavior-preserving edits only, no test edits, no
 fixing your own correctness findings.
+
+## Artifact rules
+
+Read what `state.json`'s `reads` map names for you — normally
+`plan.md#Steps`, `plan.md#Out of scope` and `impl-log.md` — plus the
+three-line head of every other artifact, and the changed code itself. The
+contract is deliberate: you judge the change against the plan, not against the
+brief's wish list.
+
+Open `code-review-NN.md` with its head:
+
+```
+status: pass | fail
+owner: reviewer
+summary: <one line, the verdict and what you changed>
+```
+
+Keep each applied change to one line with its `path:line`. Keep each finding
+within 5 lines, tagged `[found path:line]` for evidence or `[assumed]` for a
+risk you could not reproduce. No code blocks.
