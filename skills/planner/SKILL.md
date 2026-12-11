@@ -52,6 +52,7 @@ user settled it, `[found path:line]` when the repository shows it, `[assumed]`
 when nobody confirmed it. An `[assumed]` step is a question for the user, so
 also list it under `Unresolved`.
 
-Keep the plan within 150 lines. Cite `path:line` instead of pasting code; no
-code blocks. Keep the section headings exactly as listed above, because the
-implementer, the reviewer and the tester read single sections by name.
+Keep the plan short enough that the implementer reads all of it before starting.
+Cite `path:line` instead of pasting code; no code blocks. Keep the section
+headings exactly as listed above, because the implementer, the reviewer and the
+tester read single sections by name.

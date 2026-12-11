@@ -57,5 +57,5 @@ the tester's verification.
 Read only what `state.json`'s `reads` map names for you, plus the head of every
 other artifact and the changed code. That contract keeps you judging the change
 against the plan, not against the brief. Open `code-review-NN.md` with its head,
-keep each applied change to one line with its `path:line`, keep each finding
-within 5 lines and tagged, and add no code blocks.
+give each applied change its `path:line`, state each finding so its owner can
+act without asking you a question, tag it, and add no code blocks.

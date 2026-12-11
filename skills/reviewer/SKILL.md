@@ -101,6 +101,6 @@ owner: reviewer
 summary: <one line, the verdict and what you changed>
 ```
 
-Keep each applied change to one line with its `path:line`. Keep each finding
-within 5 lines, tagged `[found path:line]` for evidence or `[assumed]` for a
-risk you could not reproduce. No code blocks.
+Give each applied change its `path:line`. State each finding so the owner can
+act on it without asking you a question, tagged `[found path:line]` for evidence
+or `[assumed]` for a risk you could not reproduce. No code blocks.

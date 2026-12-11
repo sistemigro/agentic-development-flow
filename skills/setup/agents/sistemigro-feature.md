@@ -94,5 +94,5 @@ carries a `reads` map naming the artifact and section each role may read, and
 that map is the scope boundary as much as a token budget — keep it narrow and
 keep it current. Every plan step and every finding is tagged `[decided]`,
 `[found path:line]` or `[assumed]`, and an `[assumed]` step goes to the user
-rather than to the implementer. Budgets: plan within 150 lines, one log line per
-step, findings within 5 lines, no code blocks in any artifact.
+rather than to the implementer. Every artifact says what the next role needs to
+act and stops, cites `path:line`, and carries no code block.

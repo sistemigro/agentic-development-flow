@@ -1,6 +1,6 @@
 ---
 name: "ui-responsive-auditor"
-description: "Independently check changed user interfaces for responsive layout, overflow and interaction behavior at the project's supported breakpoints."
+description: "Check changed user interfaces for responsive layout, overflow and interaction behavior at the project's supported breakpoints. Use when a change alters layout, spacing, scrolling or a touch target. Not for accessibility naming, contrast or keyboard order, which belong to a11y-auditor, and not for logic defects. It reports findings and never edits code."
 model: inherit
 ---
 

@@ -23,6 +23,5 @@ report the result in the reply.
 
 ## Artifact rules
 
-Append to `impl-log.md` one line per finding: the finding, the test that now
-covers it, and its `path:line`. Leave the head to the implementer, and add no
-code blocks.
+Append each finding to `impl-log.md` with the test that now covers it and its
+`path:line`. Leave the head to the implementer, and add no code blocks.

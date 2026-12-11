@@ -46,8 +46,8 @@ delegate routine styling choices or overlapping file edits.
 Read only what `state.json`'s `reads` map names for you, plus the head of every
 other artifact; ask the orchestrator for anything outside that contract. Build
 steps tagged `[decided]` or `[found path:line]`, and stop at an `[assumed]`
-step to raise it. Open `impl-log.md` with its head, then one line per completed
-step with its `path:line`, and no code blocks.
+step to raise it. Open `impl-log.md` with its head, then each completed step
+with its `path:line`, and no code blocks.
 
 Load these installed skills when relevant to the assignment: `implementer`, `ponytail`, `grilling`, `apple-hig`, `supabase-conventions`, `caveman`.
 

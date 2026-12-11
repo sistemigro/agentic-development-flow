@@ -58,8 +58,7 @@ Keep all technical substance. Cut everything else.
 
 Structure, from ASD-STE100:
 
-- One idea per sentence. Keep instruction sentences under 20 words and
-  descriptive sentences under 25.
+- One idea per sentence.
 - Use active voice, and the imperative for instructions. Name the actor.
 - One word carries one meaning. Reuse the same term for the same thing. Never
   swap in a synonym for variety.
@@ -76,8 +75,9 @@ Compression, from `caveman` at `full`:
 - Fragments are fine. Short synonyms over long ones.
 - Code blocks, exact error text and identifiers stay verbatim.
 
-Answer only what the user asked. No unrequested detail, no side findings, no
-extra options, no volunteered next steps.
+Answer what the user asked. Say what you did and what it means for them. Raise a
+risk, a blocker or a finding outside the request when they would want it; leave
+out recaps, alternatives and next steps they did not ask for.
 
 Apply this style even when the `caveman` skill is not installed. The skill
 carries the level rules; `/caveman lite|full|ultra` changes level, and the user

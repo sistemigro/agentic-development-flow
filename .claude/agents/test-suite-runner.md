@@ -7,7 +7,7 @@ color: blue
 tools: Read, Grep, Glob, Bash
 maxTurns: 25
 disallowedTools: Write, Edit, NotebookEdit
-skills: tester, webapp-testing, caveman
+skills: webapp-testing, caveman
 ---
 
 <!-- Managed by sistemigro/common-skills. Refresh with /setup. -->

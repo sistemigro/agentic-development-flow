@@ -60,7 +60,7 @@ owner: tester
 summary: <one line, the verdict>
 ```
 
-Keep each finding within 5 lines: expected, actual, the command, severity, owner,
-tagged `[found path:line]` when you located the cause and `[assumed]` when you
-did not. List skipped checks as one line each. No code blocks, except one
+Give each finding its expected result, actual result, command, severity and
+owner, tagged `[found path:line]` when you located the cause and `[assumed]`
+when you did not. List every skipped check. No code blocks, except one
 verbatim line for an exact error or the command that produced it.

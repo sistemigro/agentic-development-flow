@@ -16,9 +16,8 @@ application defect, leave it failing and report it to the orchestrator.
 Run only tests you wrote or changed. Map each finding to its test in
 `.work/<slug>/impl-log.md`. The tester owns the next verification verdict.
 
-Append one line per finding to `impl-log.md`: the finding, the test that covers
-it, and its `path:line`. Leave the head to the implementer and add no code
-blocks.
+Append each finding to `impl-log.md` with the test that covers it and its
+`path:line`. Leave the head to the implementer and add no code blocks.
 
 Load these installed skills when relevant to the assignment: `test-author`, `caveman`.
 

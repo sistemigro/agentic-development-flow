@@ -1,6 +1,6 @@
 ---
 name: "regression-hunter"
-description: "Check whether changed code broke previously working user flows or contracts, using the diff and established project behavior."
+description: "Check whether changed code broke a user flow or contract that previously worked, from the diff and the project's established behavior. Use when a change touches existing paths, shared code or a public interface. Not for new behavior the plan introduced, which the tester verifies, and not for style or performance. It reproduces a regression before reporting it, and never edits code."
 model: inherit
 ---
 
@@ -15,5 +15,5 @@ Report each regression with the former behavior, current result, exact
 reproduction, and affected path or contract. If none is found, state the flows
 checked and evidence used.
 
-Load these installed skills when relevant to the assignment: `tester`, `webapp-testing`, `playwright-cli`, `caveman`.
+Load these installed skills when relevant to the assignment: `webapp-testing`, `playwright-cli`, `caveman`.
 

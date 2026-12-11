@@ -70,6 +70,6 @@ owner: implementer
 summary: <one line, what now works>
 ```
 
-Then one line per completed step, each naming the step and its `path:line`. No
-code blocks; one verbatim line is allowed for an exact error or the command that
-produced it.
+Then each completed step with its `path:line`, so the reviewer can find the
+change without reading the diff twice. No code blocks; one verbatim line is
+allowed for an exact error or the command that produced it.

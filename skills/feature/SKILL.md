@@ -128,10 +128,10 @@ decision carries one tag:
 - `[assumed]` — nobody confirmed it. An implementer never builds an
   `[assumed]` step: it raises it and waits.
 
-**Stay inside the budget.** The plan is at most 150 lines. The implementation log
-is one line per completed step. A finding is at most 5 lines. No artifact
-contains a code block: cite `path:line` and let the reader open the file. One
-verbatim line is allowed for an exact error or the command that produced it.
+**Write for the next role, not for the archive.** Each artifact says what that
+role needs to act and stops. No artifact contains a code block: cite `path:line`
+and let the reader open the file. One verbatim line is allowed for an exact
+error or the command that produced it.
 
 ## 4. Settle decisions
 
