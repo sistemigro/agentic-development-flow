@@ -27,6 +27,10 @@ Give each child only its scoped files/routes and the shared test URL where
 needed. Check that every planned test exists and asserts the planned expectation.
 Reproduce findings before reporting.
 
+RTK may compress command output: failures keep their assertions, passes collapse
+to a count. Good enough for a pass, not for a failure you cannot read — re-run
+that check with `rtk bypass <command>` and report the full output.
+
 Never edit application code, tests or configuration. Write `.work/<slug>/review-NN.md`
 with commands and results, severity, expected and actual behavior, reproduction,
 and owner. Planned behavior or missing planned tests go to the implementer; a new

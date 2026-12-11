@@ -105,9 +105,12 @@ bash .agents/skills/setup/scripts/install-all.sh
 
 This one command installs the skills listed in this repository, creates the
 native agent files for Claude Code, Codex, and Cursor, adds prompt-based agent
-routing to `CLAUDE.md` and `AGENTS.md`, and sets up Playwright. It preserves
-existing instructions in those files and refreshes only its marked section. It
-continues through the skill sources if one fails, then reports setup errors.
+routing to `CLAUDE.md` and `AGENTS.md`, sets up Playwright, and installs RTK
+command-output compression. It preserves existing instructions in those files and
+refreshes only its marked section. It continues through the skill sources if one
+fails, then reports setup errors.
+
+Pass `--no-rtk` to skip the RTK step.
 
 ### Install once for every project instead
 
@@ -124,6 +127,7 @@ bash .agents/skills/setup/scripts/install-all.sh --global
 | Agents | `./.claude/agents/`, `./.cursor/agents/`, `./.codex/agents/` | `~/.claude/agents/`, `~/.cursor/agents/`, `~/.codex/agents/` |
 | Routing | `./CLAUDE.md`, `./AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` |
 | Playwright | set up | skipped; run per project |
+| RTK | installed, hook at user scope | installed, hook at user scope |
 
 The global routing targets are each host's own user-level instructions file. A
 repo-root `CLAUDE.md` or `AGENTS.md` is only read inside a project, so the
@@ -147,6 +151,32 @@ bash .agents/skills/setup/scripts/update-skills.sh --global   # user scope
 Add `--prune` to drop skills deleted upstream, or `--discover` to pick up skills
 newly added to a source you already track. Adding a new source to `skills.txt`
 is an install, so use `install-all.sh` for that.
+
+### Cut what commands cost to read
+
+[RTK](https://github.com/rtk-ai/rtk) is a local Rust binary that compresses
+command output before the agent reads it: a test run reports its failures with
+their assertions and collapses the passes to a count, `git status` arrives as a
+few lines, 100+ commands in total. Setup installs it and registers its hook at
+user scope, so it applies to every project:
+
+```bash
+bash .agents/skills/setup/scripts/install-rtk.sh   # or let install-all.sh do it
+rtk gain                                            # what it has saved so far
+rtk bypass <command>                                # run one command unfiltered
+```
+
+Restart the agent after the hook is registered. It never blocks a command and
+passes exit codes through unchanged.
+
+This matters for verification, so the tester, the suite runner and the reviewer
+carry one rule: a compressed summary is enough to confirm a pass, but a failure
+whose cause the summary does not show is re-run with `rtk bypass` and reported
+in full.
+
+Only the Apache-2.0 CLI is installed. RTK's pipelines, which can route file
+content to a model you nominate, and `rtk-proxy`, which is BUSL-1.1 and sits in
+the provider API path, are both left off.
 
 ### 3. Configure any required MCP connections
 

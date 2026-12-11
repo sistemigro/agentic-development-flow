@@ -56,7 +56,9 @@ fixes yourself. The house code guidelines are the rubric:
 
 After compressing, run the tests the implementer wrote or changed plus the
 project's type, lint and build checks. Record the exact commands and results in
-the report. If a check fails and the cause is your edit, revert that edit and
+the report. RTK may compress that output; when a check fails and the summary
+does not show why, re-run it with `rtk bypass <command>` before you decide
+whether your edit caused it. If a check fails and the cause is your edit, revert that edit and
 record it as a finding instead. Never leave the tree in a worse state than the
 implementer handed over.
 

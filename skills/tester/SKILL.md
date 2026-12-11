@@ -16,6 +16,12 @@ predates them. Check that
 each planned test exists and asserts the planned behavior. Reproduce findings
 before reporting them.
 
+Command output may reach you compressed by RTK, which keeps failures and their
+assertions and collapses passes to a count. That is enough to confirm a pass. It
+is not enough to diagnose a failure whose cause the summary does not show: re-run
+that check with `rtk bypass <command>` and report the full output. Never report a
+compressed summary as the exact result when you could not read the failure in it.
+
 Do not edit application code, tests or configuration. For every finding, state
 the expected behavior, actual result, reproduction or command, severity, and
 owner. Planned behavior or missing planned tests belong to the implementer. A

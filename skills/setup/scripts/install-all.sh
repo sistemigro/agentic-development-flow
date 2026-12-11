@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Install the configured skills and agents, then initialize Playwright.
 #
-# Usage: install-all.sh [--global] [list-file]
+# Usage: install-all.sh [--global] [--no-rtk] [list-file]
 #   list-file defaults to skills.txt next to the setup skill.
+#   --no-rtk skips the RTK command-output compressor.
 #
 # With --global, skills, agents and routing instructions install at user scope
 # and apply to every project. Playwright is skipped in that mode: it writes a
@@ -11,14 +12,16 @@
 set -uo pipefail
 
 main() {
-  local here list skills_status playwright_status scope
+  local here list skills_status playwright_status rtk_status scope rtk
   local -a scope_args=() positional=()
   here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
   scope="project"
+  rtk="yes"
   while [[ $# -gt 0 ]]; do
     case "$1" in
       --global) scope="global"; shift ;;
+      --no-rtk) rtk="no"; shift ;;
       *) positional+=("$1"); shift ;;
     esac
   done
@@ -49,7 +52,20 @@ main() {
     fi
   fi
 
-  if [[ $skills_status -eq 0 && $playwright_status -eq 0 ]]; then
+  rtk_status=0
+  if [[ "$rtk" == "no" ]]; then
+    echo "→ skipping RTK (--no-rtk)"
+  else
+    echo "→ setting up RTK command-output compression"
+    if bash "$here/install-rtk.sh"; then
+      rtk_status=0
+    else
+      rtk_status=$?
+      echo "✗ RTK setup failed" >&2
+    fi
+  fi
+
+  if [[ $skills_status -eq 0 && $playwright_status -eq 0 && $rtk_status -eq 0 ]]; then
     echo "✓ $scope setup complete for Claude Code, Codex, and Cursor"
     return 0
   fi

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Install or refresh all of Iulian's standard agent skills into the current project from the shared skills.txt list, and set up the Playwright Agent CLI. Use only when explicitly asked to set up, install, refresh or bootstrap skills or a project.
+description: Install or refresh all of Iulian's standard agent skills into the current project from the shared skills.txt list, then set up the Playwright Agent CLI and RTK command-output compression. Use only when explicitly asked to set up, install, refresh or bootstrap skills or a project.
 disable-model-invocation: true
 allowed-tools: Bash(bash:*), Bash(npx:*)
 ---
@@ -10,7 +10,8 @@ allowed-tools: Bash(bash:*), Bash(npx:*)
 Installs every source listed in this skill's `skills.txt` for Claude Code,
 Codex, and Cursor, renders the bundled agents into each host's native format,
 adds prompt-based agent routing to project instructions, then sets up the
-Playwright Agent CLI for the project.
+Playwright Agent CLI for the project and RTK command-output compression for the
+user.
 
 ## Steps
 
@@ -31,17 +32,25 @@ Playwright Agent CLI for the project.
    `.claude/skills/playwright-cli` (Claude Code), and downloads missing
    browsers. Playwright setup needs Node 20+.
 
+   The script finishes by installing RTK and registering its agent hook at user
+   scope, so command output reaches the agent compressed. Pass `--no-rtk` to
+   skip that step, or run `scripts/install-rtk.sh` on its own later.
+
 2. Report the result: which sources installed, which failed, the final
    `N installed, N failed` line, the number of shared agents installed or any
    agent name conflicts, whether `AGENTS.md` and `CLAUDE.md` routing instructions
    were added or refreshed, and whether Playwright is ready.
 
-3. For each failure, show the captured error output for that source and suggest a
+3. Report whether RTK installed and its hook registered, and tell the user to
+   restart the agent for the hook to take effect. `rtk gain` then shows what it
+   saved.
+
+4. For each failure, show the captured error output for that source and suggest a
    concrete fix — usually a typo in the `owner/repo` shorthand, a private
    repository needing `gh auth login`, or a `--skill` name absent from that
    source (check with `npx skills add <source> --list`).
 
-4. Tell the user to start a new session so the newly installed skills are loaded.
+5. Tell the user to start a new session so the newly installed skills are loaded.
 
 ## Updating an existing install
 
@@ -81,6 +90,9 @@ only read inside a project, which is why the global targets differ.
 Playwright is skipped in global mode. It writes a `.playwright/` directory and
 browser configuration for a single project, so run
 `scripts/install-playwright.sh` from a project root when that project needs it.
+
+RTK runs in both modes. Its hook is registered at user scope with `rtk init -g`,
+so one run covers every project.
 
 Project scope wins over global scope in every host, so a project can still
 override a globally installed skill or agent by shipping its own copy under the

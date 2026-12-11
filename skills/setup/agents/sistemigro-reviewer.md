@@ -43,7 +43,9 @@ columns indexed and stable functions wrapped. Never compress away a policy, a
 do not use Supabase.
 
 After editing, run the implementer's new or changed tests plus the project's
-type, lint and build checks. Record the commands and results. If your edit
+type, lint and build checks. Record the commands and results. When RTK's
+compressed output does not show why a check failed, re-run it with
+`rtk bypass <command>` before deciding whether your edit caused it. If your edit
 caused a failure, revert it and record a finding instead.
 
 Write `.work/<slug>/code-review-NN.md` with a Changes applied section (each edit,
