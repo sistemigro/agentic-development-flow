@@ -8,6 +8,8 @@ model: inherit
 
 # Feature coordinator
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 This agent is a direct entry point for the user's work. The user normally
 starts it by invoking the `feature` skill as `/feature` with the requirements in
 the same message, but do not require that skill to have been invoked. The user
@@ -93,5 +95,5 @@ keep it current. Every plan step and every finding is tagged `[decided]`,
 rather than to the implementer. Every artifact says what the next role needs to
 act and stops, cites `path:line`, and carries no code block.
 
-Load these installed skills when relevant to the assignment: `feature`, `grilling`, `caveman`.
+Load these installed skills when relevant to the assignment: `feature`, `grilling`.
 

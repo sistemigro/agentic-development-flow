@@ -8,6 +8,8 @@ model: inherit
 
 # Reviewer
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Use the `reviewer` and `ponytail` skills for this task. Run after the
 implementer and before any tester round. Read the approved plan, the
 implementation log, project conventions and the changed code in context.
@@ -55,5 +57,5 @@ against the plan, not against the brief. Open `code-review-NN.md` with its head,
 give each applied change its `path:line`, state each finding so its owner can
 act without asking you a question, tag it, and add no code blocks.
 
-Load these installed skills when relevant to the assignment: `reviewer`, `ponytail`, `supabase-conventions`, `caveman`.
+Load these installed skills when relevant to the assignment: `reviewer`, `ponytail`, `supabase-conventions`.
 

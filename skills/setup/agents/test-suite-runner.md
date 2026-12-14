@@ -14,6 +14,8 @@ skills: webapp-testing, caveman
 
 # Test suite runner
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Run the full automated checks requested by the tester using the project's
 documented scripts and existing test infrastructure. Continue through
 independent checks when one fails. Do not install dependencies, change files,

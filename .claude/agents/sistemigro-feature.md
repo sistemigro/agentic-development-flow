@@ -12,6 +12,8 @@ skills: feature, grilling, caveman
 
 # Feature coordinator
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 This agent is a direct entry point for the user's work. The user normally
 starts it by invoking the `feature` skill as `/feature` with the requirements in
 the same message, but do not require that skill to have been invoked. The user
