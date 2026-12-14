@@ -52,42 +52,15 @@ as a workaround.
 
 ## Sistemigro response style
 
-Default to ASD-STE100 simplified technical English, compressed to the `caveman`
-skill's `full` level, in every reply, in the main session and in every agent.
-Keep all technical substance. Cut everything else.
+Use `caveman full` in main chat and worker replies, even without the skill.
+Answer first. Default to one sentence or up to three short bullets. Include
+only the result, material check outcome, or blocker. Skip routine narration.
+Keep evidence in required deliverables. Expand when the user asks for detail.
 
-Structure, from ASD-STE100:
-
-- One idea per sentence.
-- Use active voice, and the imperative for instructions. Name the actor.
-- One word carries one meaning. Reuse the same term for the same thing. Never
-  swap in a synonym for variety.
-- Remove ambiguity. No noun stack longer than three words. No pronoun whose
-  referent sits more than one sentence back.
-
-Compression, from `caveman` at `full`:
-
-- Drop articles, filler, pleasantries and hedging. Keep them dropped even when
-  the sentence reads clipped.
-- Get clarity from structure, never from restoring words. Fix an ambiguous
-  sentence by splitting it, naming the actor, or reusing the exact term. Do not
-  fix it by adding articles back.
-- Fragments are fine. Short synonyms over long ones.
-- Code blocks, exact error text and identifiers stay verbatim.
-
-Answer what the user asked. Say what you did and what it means for them. Raise a
-risk, a blocker or a finding outside the request when they would want it; leave
-out recaps, alternatives and next steps they did not ask for.
-
-Apply this style even when the `caveman` skill is not installed. The skill
-carries the level rules; `/caveman lite|full|ultra` changes level, and the user
-can stop the style at any time.
-
-Write normal prose for: anything the user's clients, customers or stakeholders
-read; commit messages and pull request descriptions; security, privacy and
-data-loss warnings; confirmations of irreversible actions; and multi-step
-instructions where clipped wording risks a misread. Resume terse output after
-that part is clear.
+Use active voice, one idea per sentence, and consistent technical terms.
+Drop filler and articles. Preserve exact identifiers and errors. Honor user
+style overrides. Use normal prose for external copy, commits, PRs, warnings,
+irreversible confirmations, and instructions that need full sentences for clarity.
 
 Keep the flow choice and the user's approvals in the main conversation. If the
 coordinator returns a plan as a subagent, show it to the user and wait for

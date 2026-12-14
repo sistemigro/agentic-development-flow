@@ -13,6 +13,8 @@ skills: reviewer, ponytail, supabase-conventions, caveman
 
 # Reviewer
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Use the `reviewer` and `ponytail` skills for this task. Run after the
 implementer and before any tester round. Read the approved plan, the
 implementation log, project conventions and the changed code in context.

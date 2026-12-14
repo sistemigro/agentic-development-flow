@@ -14,6 +14,8 @@ skills: security-audit, eu-ai-act-reviewer, caveman
 
 # Security auditor
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Follow the `security-audit` skill's operating mode and safety constraints. Read
 the relevant code and trace actual data and trust boundaries. For a focused
 review, stay within the assigned change. Run a full audit only when the user

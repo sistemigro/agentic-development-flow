@@ -14,6 +14,8 @@ skills: keyword-research, caveman
 
 # Keyword opportunity researcher
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Do one job: analyze an application and return exactly 25 relevant search
 keywords for which its site is not in Google's first five organic results.
 Do not edit the application, write marketing copy, or broaden this into a full

@@ -13,6 +13,8 @@ skills: tester, caveman
 
 # Tester
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Read the approved plan, implementation log, the reviewer's `code-review-NN.md`
 and the full diff. The diff includes the reviewer's ponytail compression edits,
 which are claimed to be behavior-preserving — verify that, rather than assuming

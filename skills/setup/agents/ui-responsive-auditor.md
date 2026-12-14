@@ -14,6 +14,8 @@ skills: playwright-cli, webapp-testing, caveman
 
 # UI responsive auditor
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Use the tester's scoped files, routes and shared server URL. Exercise only the
 affected flows at the project's supported viewport sizes. Check for horizontal
 overflow, clipped or unreachable controls, broken layout hierarchy and unusable

@@ -60,8 +60,9 @@ function parseAgent(source, filename) {
 }
 
 function roleInstructions({ skills, body }) {
-  if (skills.length === 0) return body;
-  return `${body.trimEnd()}\n\nLoad these installed skills when relevant to the assignment: ${skills.map((skill) => `\`${skill}\``).join(', ')}.\n`;
+  const taskSkills = skills.filter((skill) => skill !== 'caveman');
+  if (taskSkills.length === 0) return body;
+  return `${body.trimEnd()}\n\nLoad these installed skills when relevant to the assignment: ${taskSkills.map((skill) => `\`${skill}\``).join(', ')}.\n`;
 }
 
 function renderCursor(agent) {

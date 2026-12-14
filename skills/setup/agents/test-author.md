@@ -13,6 +13,8 @@ skills: test-author, caveman
 
 # Test author
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Read the approved plan and assigned tester findings. Add or update only test
 files for those findings, using project conventions. Do not edit product code,
 configuration or the plan, and do not invent scope. If a new test shows an

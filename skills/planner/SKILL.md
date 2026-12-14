@@ -10,6 +10,11 @@ Write only `.work/<slug>/plan.md`; do not edit product code or tests and do not
 run tests. Keep the plan specific enough that the implementer can follow it
 without making product or architecture decisions.
 
+Plan only changes needed for the requested outcome. Require an answer only
+when a feature decision depends on it. Label related side questions `Optional (skip)`.
+Continue without waiting and leave the extra work out unless the user requests it.
+Keep optional questions out of `Steps` and `Unresolved`.
+
 Use these sections:
 
 ```markdown

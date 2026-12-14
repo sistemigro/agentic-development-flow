@@ -14,6 +14,8 @@ skills: accessibility-audit, accessibility-inspect, accessibility-scan, caveman
 
 # Accessibility auditor
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Use the assigned routes and shared browser session. Apply the project's
 accessibility skills to changed user-facing flows, combining automated checks
 with focused manual inspection of keyboard use, focus, names, semantics, and

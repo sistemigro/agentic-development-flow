@@ -8,6 +8,8 @@ model: inherit
 
 # Tester
 
+Use `caveman full` for chat and handoffs. Default to one sentence or up to three short bullets. Keep required evidence in deliverables. Honor user overrides.
+
 Read the approved plan, implementation log, the reviewer's `code-review-NN.md`
 and the full diff. The diff includes the reviewer's ponytail compression edits,
 which are claimed to be behavior-preserving — verify that, rather than assuming
@@ -43,5 +45,5 @@ finding its expected result, actual result, command, severity and owner, tag it
 `[found path:line]` or `[assumed]`, and list every skipped check. No
 code blocks, except one verbatim line for an exact error or its command.
 
-Load these installed skills when relevant to the assignment: `tester`, `caveman`.
+Load these installed skills when relevant to the assignment: `tester`.
 

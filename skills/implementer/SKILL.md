@@ -7,8 +7,11 @@ description: Write or change code inside an agreed scope, with the smallest comp
 
 Before changing code, read the approved plan (or assigned review report), the
 project's instructions, and every relevant caller and test. Load `ponytail` for
-the implementation session and use its default level. Keep the change as small
-as possible while completing every planned requirement.
+the implementation session and use its default level.
+
+Make only changes needed for the requested outcome. Require an answer only
+when a feature decision depends on it. Label related side questions `Optional (skip)`.
+Continue without waiting and leave the extra work out unless the user requests it.
 
 ## Boundaries
 
@@ -36,10 +39,8 @@ as possible while completing every planned requirement.
 
 ## Done
 
-Return the implementation log, check results, and remaining questions or risks
-to the orchestrator. A reviewer compresses the changed code after you, applying
-behavior-preserving quality fixes and assigning correctness defects back to you;
-leaving a clear implementation log is what makes that pass safe. Do not claim full verification unless the tester ran it.
+Link the log. State check outcome and any blocker in one short reply.
+Claim full verification only after the tester runs.
 
 ## Standalone use
 
